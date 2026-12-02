@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <script src="backend.js"></script>
 <title>Junbi</title>
-<script>try{if(localStorage.getItem("junbi-app-lang")==="en"){document.documentElement.lang="en";document.write('<script src="lang-en.js?v=20"><\/script>');}}catch(_){}</script>
+<script>try{if(localStorage.getItem("junbi-app-lang")==="en"){document.documentElement.lang="en";document.write('<script src="lang-en.js?v=21"><\/script>');}}catch(_){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap">
 <style>
@@ -2538,11 +2538,14 @@ const GUIDE = [   // [picture in guide/th|en, title, text]
   [3, "เก็บที่อยากไปจาก Google Maps", "ใน Google Maps กด แชร์ แล้ว คัดลอกลิงก์ จากนั้นในแท็บ วางแผน กดปุ่ม + สีเขียว แล้วกด วางลิงก์ Google Maps ชื่อสถานที่จะขึ้นเอง"],
   [4, "จัดลงแต่ละวัน", "ในแท็บ วางแผน เลือกวันจากปฏิทิน แล้วกด + ที่สถานที่ที่จะไปวันนั้น กด ✕ เพื่อเอาออก"],
   [5, "ดูแผนและนำทาง", "หน้าหลักแสดงแผนของวันที่เลือก แตะสถานที่ แล้วกด ดูใน Google Maps เพื่อนำทางไปที่นั่น"],
-  [8, "ส่งออกแผนและข้อมูลฉุกเฉิน", "ปุ่ม ••• มุมขวาบนของทริป มีส่งออกแผนเป็น PDF หรือรูป และข้อมูลฉุกเฉินของประเทศที่ไป"]
+  [9, "ดูแผนบนแผนที่", "แตะสองครั้งที่ภาพปกทริป แผนที่ของวันที่เลือกจะขึ้นแทน พร้อมลำดับสถานที่และที่พัก แตะสองครั้งอีกทีเพื่อกลับเป็นภาพปก"],
+  [10, "จดค่าใช้จ่าย", "ในแท็บ ค่าใช้จ่าย กด จด ใส่ยอด เลือก ¥ หรือ ฿ ใส่ว่าค่าอะไร แล้วกด บันทึก ยอดรวมทั้งทริปอยู่ด้านบน"],
+  [11, "ให้ AI ช่วยดูแผน", "ในแท็บ AI กด รีวิว พิมพ์สิ่งที่อยากบอก AI แล้วกดปุ่มวันที่เพื่อดูวันนั้น หรือ ทั้งหมด AI จะดูทีละวันและแนะนำพร้อมปุ่มแก้ให้"],
+  [8, "ส่งออกแผนเที่ยว", "กดปุ่ม ••• มุมขวาบนของทริป แล้วเลือก ส่งออกแผนเที่ยว ได้ทั้ง PDF และรูป ส่วนข้อมูลฉุกเฉินของประเทศที่ไปอยู่ในแท็บ ข้อมูล"]
 ];
 function guideSeen(){ try { return !!localStorage.getItem(GUIDE_KEY); } catch(_){ return true; } }
 function guideOpen(i){ try { localStorage.setItem(GUIDE_KEY, "1"); } catch(_){} S.sheet = {kind:"guide", i:i || 0}; render(); }
-function guideImg(i){ return `guide/${LANG === "en" ? "en" : "th"}/${GUIDE[i][0]}.webp?v=2`; }
+function guideImg(i){ return `guide/${LANG === "en" ? "en" : "th"}/${GUIDE[i][0]}.webp?v=3`; }
 function vGuide(s){
   const n = GUIDE.length, i = Math.max(0, Math.min(n - 1, s.i || 0)), [, title, text] = GUIDE[i];
   if(i + 1 < n){ const pre = new Image(); pre.src = guideImg(i + 1); }
@@ -4896,7 +4899,7 @@ async function logout(){
 
 /* ---------- boot ---------- */
 /* phones keep an old copy of the page; reload once when a newer one is online */
-const BUILD = "junbi-mt1202-1";
+const BUILD = "junbi-guide1202-1";
 async function checkUpdate(){
   if(location.protocol !== "https:") return;
   try {
