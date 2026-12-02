@@ -45,7 +45,7 @@
   --move:#85D0D6; --move-soft:#243D3D; --move-mid:#22A9B5; --idea:#FFD27A; --idea-soft:#3A2C12; --idea-mid:#F2A516; --ai:#94BFFF; --ai-soft:#2A374D; --ai-mid:#3D8BFF; color-scheme:dark}
 html,body{min-height:100%}
 /* white cards on a near-white page: a hairline shadow keeps them apart */
-.card,.cat-card,.day-list,.list-row,.hero,.stepper-card,.cal .tab:not(.out):not(.past),.screen>.top .round,.home-top .me-btn{box-shadow:var(--lift)}
+.card,.day-list,.list-row,.hero,.cal .tab:not(.out):not(.past),.screen>.top .round,.home-top .me-btn{box-shadow:var(--lift)}
 .screen .fld input,.screen .fld select,.join-row input{box-shadow:inset 0 0 0 1px var(--line)}
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
@@ -125,9 +125,9 @@ p{margin:0}
 .trip-head .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:relative}
 .trip-head svg.art{position:absolute;right:0;bottom:0;width:180px;height:110px}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tile{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:24px;border:0;background:var(--surface);text-align:left}
-.tile .thumb{width:44px;height:44px;border-radius:14px}
-.tile b{font-family:var(--display);font-weight:500;font-size:17px;display:block}
+
+
+
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);gap:8px}
 .tab{height:58px;border-radius:18px;border:0;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
 .tab span{font-size:12px}
@@ -200,7 +200,7 @@ p{margin:0}
 .day-list.day-list{padding:2px 0}
 .day-list li+li{border-top:0}
 .day-list li+li::before{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line);z-index:1;pointer-events:none}
-.reorderable-entry{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}.day-list:has(.place-placeholder){border-radius:0;box-shadow:none;border-color:transparent}.day-list .place-placeholder{border-radius:0;background:transparent!important;outline:0;border:0;box-shadow:none}.day-list .place-placeholder::before{display:none}.place-placeholder>*{visibility:hidden}.place-floating{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;background:var(--surface);border-radius:18px;box-shadow:0 14px 36px rgba(43,33,28,.24),0 2px 8px rgba(43,33,28,.14);outline:1px solid var(--line);overflow:hidden;will-change:transform;animation:placeLift .12s ease-out}.place-floating .entry{padding:14px 16px;width:100%;cursor:grabbing}.place-floating .sw-btn{display:none}@keyframes placeLift{from{opacity:.7;box-shadow:0 2px 6px rgba(43,33,28,.1)}to{opacity:1}}
+.reorderable-entry.pressing{transform:scale(.975);transition:transform .19s cubic-bezier(.3,.7,.4,1)}.reorderable-entry{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:grab}.day-list:has(.place-placeholder){border-radius:0;box-shadow:none;border-color:transparent}.day-list .place-placeholder{border-radius:0;background:transparent!important;outline:0;border:0;box-shadow:none}.day-list .place-placeholder::before{display:none}.place-placeholder>*{visibility:hidden}.place-floating{position:fixed;left:0;top:0;z-index:10000;pointer-events:none;background:var(--surface);border-radius:18px;box-shadow:0 14px 36px rgba(43,33,28,.24),0 2px 8px rgba(43,33,28,.14);outline:1px solid var(--line);overflow:hidden;will-change:transform;animation:placeLift .12s ease-out}.place-floating .entry{padding:14px 16px;width:100%;cursor:grabbing}.place-floating .sw-btn{display:none}@keyframes placeLift{from{opacity:.7;box-shadow:0 2px 6px rgba(43,33,28,.1)}to{opacity:1}}
 .day-list .entry{padding-left:16px;padding-right:16px}
 .cat-list.cat-list{padding:0}
 .cat-list .cat-row{padding-left:4px;padding-right:4px}
@@ -241,11 +241,14 @@ html.kb .dock{bottom:calc(6px + var(--kb,0px))}
 @keyframes dialOut{to{opacity:0;transform:translateY(var(--dy)) scale(.35)}}
 @keyframes dialLabelOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(10px)}}
 @media (prefers-reduced-motion:reduce){.dial-item,.dial-item .dial-label,.closing .dial-item{animation-duration:.01s;animation-delay:0s}}
-.dial-label{background:rgba(255,255,255,.96);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(43,33,28,.12);white-space:nowrap}
-.dial-btn{width:48px;height:48px;flex:none;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(43,33,28,.16)}
+.dial-label{background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;box-shadow:0 2px 8px rgba(43,33,28,.12);white-space:nowrap}
+.dial-btn{width:48px;height:48px;flex:none;border-radius:999px;background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(43,33,28,.16)}
 .dial-danger .dial-btn{background:#FDECEC;color:#C0392B}
+/* dark: the menu sits on a deeper scrim and its pills take the dark surface, so white-on-white never happens */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dial-scrim{background:rgba(0,0,0,.5)}:root:not([data-theme="light"]) .dial-label,:root:not([data-theme="light"]) .dial-btn{box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}:root:not([data-theme="light"]) .dial-danger .dial-btn{background:#4A2222;color:#FF8A80}}
+:root[data-theme="dark"] .dial-scrim{background:rgba(0,0,0,.5)}:root[data-theme="dark"] .dial-label,:root[data-theme="dark"] .dial-btn{box-shadow:0 4px 14px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}:root[data-theme="dark"] .dial-danger .dial-btn{background:#4A2222;color:#FF8A80}
 .dm-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;text-align:center;padding:20px}
-.dm-pin{flex:none;width:24px;height:24px;border-radius:999px;background:var(--deep);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;line-height:1}
+
 .dm-drop{width:30px;height:40px;position:relative;cursor:pointer}.dm-drop>svg{position:absolute;inset:0;width:30px;height:40px;fill:var(--soft);stroke:#FFFFFF;stroke-width:1.6;overflow:visible;filter:drop-shadow(0 1px 2px rgba(43,33,28,.22))}
 .dm-name{position:absolute;left:29px;top:7px;max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:500;color:rgba(43,33,28,.62);text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none}.dm-name.off{visibility:hidden}
 .dm-drop span{position:absolute;left:0;right:0;top:6px;height:18px;display:flex;align-items:center;justify-content:center;color:var(--deep);font-size:13px;font-weight:600;line-height:1}.dm-drop span svg{position:static;width:14px;height:14px;fill:none}
@@ -265,8 +268,8 @@ html.kb .dock{bottom:calc(6px + var(--kb,0px))}
 .hm-slot .maplibregl-ctrl-attrib{font-size:10px;line-height:1.3;max-width:calc(100% - 20px)}
 .maplibregl-ctrl-attrib.maplibregl-compact{min-height:20px;opacity:.75}.maplibregl-ctrl-attrib.maplibregl-compact .maplibregl-ctrl-attrib-button{width:20px;height:20px;background-size:16px}
 .entry.entry-move.map-on{background:#FFF1DC;border-radius:14px}.entry-move.map-on .ttl,.entry-move.map-on .move-ic{color:#A85A00}
-.dm-pin.big{width:30px;height:30px;font-size:13.5px;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.28);cursor:pointer;box-sizing:border-box}
-.dm-pin svg{width:14px;height:14px}
+
+
 .guide-scrim{align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 20px) 18px calc(env(safe-area-inset-bottom,0px) + 20px);box-sizing:border-box}
 .guide-card{width:100%;max-width:380px;max-height:calc(100% - 24px);background:var(--surface);border-radius:28px;box-shadow:0 18px 50px rgba(20,19,26,.28);display:flex;flex-direction:column;gap:12px;padding:14px 0 18px;overflow:hidden;animation:guideIn .22s ease-out}
 @keyframes guideIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
@@ -387,7 +390,7 @@ html.kb .dock{bottom:calc(6px + var(--kb,0px))}
 .exp-av-n{font-size:11px;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .exp-actions{display:flex;gap:10px;margin-top:14px}
 .exp-btn{flex:1;min-height:48px;border:0;border-radius:999px;font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}.exp-btn:disabled{opacity:.5}
-.exp-btn-line{background:#DDF5E3;color:#06833A}.exp-btn-back{background:var(--tile);color:var(--ink)}
+.exp-btn-back{background:var(--tile);color:var(--ink)}
 .exp-btn-add{background:var(--accent);color:var(--on-accent)}
 .exp-sheet.steady{animation:none}
 /* the expense sheet follows the visible area like the other sheets; moving between its fields is done without iPhone's page slide (see touchend below) */
@@ -400,12 +403,12 @@ html.kb .dock{bottom:calc(6px + var(--kb,0px))}
 .exp-what{display:flex;flex-direction:column;gap:4px}.exp-what input:focus,.exp-big:focus{outline:none!important}.exp-what input:focus{border-bottom-color:var(--accent-line)!important}.exp-what input{border:0!important;border-bottom:1.5px solid var(--line)!important;border-radius:0!important;background:none!important;font-size:17px;padding:10px 0!important}
 .pick-day{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
 .pick-day .pick-row{background:var(--soft);border-radius:13px;min-height:44px;padding:0 6px 0 12px}.pick-day .pick-name{font-weight:500;color:var(--ink)}
-.pick-row{display:flex;align-items:center;gap:6px;min-height:48px}.pick-rest .pick-row{padding:0 6px 0 12px;border-bottom:1px solid var(--line)}.pick-rest .pick-row:last-child{border-bottom:0}
+.pick-row{display:flex;align-items:center;gap:6px;min-height:48px}.pick-row.just-added{animation:just-added 2.6s ease-out}@keyframes just-added{0%,55%{background:var(--accent-soft)}100%{background:transparent}}.pick-rest .pick-row{padding:0 6px 0 12px;border-bottom:1px solid var(--line)}.pick-rest .pick-row:last-child{border-bottom:0}
 .pick-name{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:none;font:inherit;color:var(--ink);text-align:left;padding:4px 0;font-size:15px}
 .pick-name .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick-ic{display:flex;flex:none;color:var(--mid)}.pick-day .pick-ic{color:var(--deep)}
-.pick-x,.pick-plus{width:32px;height:32px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none}
-.pick-x{background:rgba(255,255,255,.65);color:var(--deep)}.idea-btns{margin-top:14px}.idea-btns .soft-btn{background:var(--tile);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}.idea-btns .idea-del{color:var(--danger)}.idea-btns .idea-del.ask{background:var(--danger);color:#fff}.idea-del{color:var(--danger)}.idea-del.ask{background:var(--danger);color:#fff}.pick-plus{background:var(--tile);color:var(--ink)}
+.pick-x,.pick-plus,.pick-again{width:32px;height:32px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none}
+.pick-x,.pick-again{background:rgba(255,255,255,.65);color:var(--deep)}.pick-again{margin-right:6px}.pick-n{font-size:13px;font-weight:600;color:var(--deep);margin-right:8px;flex:none}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pick-x,:root:not([data-theme="light"]) .pick-again{background:rgba(255,255,255,.1)}}:root[data-theme="dark"] .pick-x,:root[data-theme="dark"] .pick-again{background:rgba(255,255,255,.1)}.idea-btns{margin-top:14px}.idea-btns .soft-btn{background:var(--tile);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px}.idea-btns .idea-del{color:var(--danger)}.idea-btns .idea-del.ask{background:var(--danger);color:#fff}.idea-del{color:var(--danger)}.idea-del.ask{background:var(--danger);color:#fff}.pick-plus{background:var(--tile);color:var(--ink)}
 .picker-add{background:var(--place-soft)!important;color:var(--place)!important}
 .ai-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--tile);border-radius:999px;padding:3px;margin-bottom:10px}
 .ai-seg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:var(--surface);box-shadow:0 1px 4px rgba(43,33,28,.14);transform:translateX(calc(var(--i,0) * 100%));transition:transform .3s cubic-bezier(.3,.7,.2,1)}
@@ -454,7 +457,7 @@ html.kb .dock{bottom:calc(6px + var(--kb,0px))}
 .seg button[aria-selected="true"],.seg button[aria-expanded="true"]{background:var(--soft);color:var(--deep);box-shadow:none}
 .seg em{background:var(--mid);color:var(--on)}
 .cat-add[class*="t-"]{background:var(--soft);color:var(--deep)}
-.dot-sm{width:10px;height:10px;border-radius:999px;background:var(--mid);flex:none}
+
 .drop-input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;z-index:2;font-size:0}
 .drop:focus-within{outline:3px solid var(--accent-line);outline-offset:2px}
 .drop .dot{width:60px;height:60px;border-radius:999px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center}
@@ -652,8 +655,8 @@ html.lock,html.lock body{overflow:hidden}
 html.kb .idea-compose-sheet:not(.steady){padding-top:12px;padding-bottom:12px;gap:8px}html.kb .idea-compose-sheet:not(.steady) .hd .round{height:32px;width:32px}html.kb .idea-compose-sheet:not(.steady) .hd h2{font-size:17px}html.kb .idea-compose-sheet:not(.steady) .idea-compose-body{gap:8px}html.kb .idea-compose-sheet:not(.steady) .fld{gap:4px}html.kb .idea-compose-sheet:not(.steady) .fld input{height:40px;padding:7px 12px}html.kb .idea-compose-sheet:not(.steady) .chips button{min-height:32px;padding:5px 9px}html.kb .idea-compose-sheet:not(.steady) .btn{height:42px;min-height:42px}
 .idea-suggest-row{display:flex;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink)}.idea-suggest-row[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-line)}.idea-suggest-row:disabled{opacity:.58}.idea-suggest-results h3{font-size:16px}.idea-compose-sheet .chips.t-idea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}.idea-compose-sheet .chips.t-idea button{white-space:nowrap;min-width:0;justify-content:center;padding:7px 2px;flex-direction:column;gap:3px;border-radius:14px;font-size:12.5px;line-height:1.2}html.kb .idea-compose-sheet .chips.t-idea button{padding:5px 2px}
 /* trip pages behind a floating glass tab bar */
-.screen.has-tabbar{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
-.tabbar{--tab-cut:#FFFFFF;position:fixed;z-index:15;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),520px);box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;border-radius:999px;
+.screen.has-tabbar{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+.tabbar{--tab-cut:#FFFFFF;position:fixed;z-index:15;left:50%;bottom:max(4px, calc(env(safe-area-inset-bottom,0px) - 10px));transform:translateX(-50%);width:min(calc(100% - 36px),500px);box-sizing:border-box;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px;border-radius:999px;
   background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 55%,rgba(255,255,255,.07));-webkit-backdrop-filter:blur(4px) saturate(1.8);backdrop-filter:blur(4px) saturate(1.8);
   border:1px solid rgba(255,255,255,.55);box-shadow:0 10px 28px rgba(43,33,28,.13),0 1px 2px rgba(43,33,28,.08),inset 0 1.5px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 12px rgba(255,255,255,.18);touch-action:none;user-select:none;-webkit-user-select:none}
 /* the selected page sits under a thick, clear piece of glass that slides */
@@ -662,16 +665,27 @@ html.kb .idea-compose-sheet:not(.steady){padding-top:12px;padding-bottom:12px;ga
   -webkit-backdrop-filter:saturate(2.2) brightness(1.06) contrast(1.08);backdrop-filter:saturate(2.2) brightness(1.06) contrast(1.08);
   border:1px solid rgba(255,255,255,.75);
   box-shadow:inset 2px 3px 2px -1px rgba(255,255,255,.95),inset -2px -3px 4px -1px rgba(43,33,28,.10),inset 0 0 0 3px rgba(255,255,255,.22),0 6px 16px rgba(43,33,28,.14),0 1px 3px rgba(43,33,28,.10);
-  transform:translateX(calc(var(--i) * 100%));transition:transform .41s cubic-bezier(.42,.05,.22,1),scale .22s ease-out}
-.tab-pill.flow{animation:tabDrop .41s cubic-bezier(.42,.05,.22,1)}
-@keyframes tabDrop{0%{scale:1 1}45%{scale:1.08 .96}100%{scale:1 1}}
+  translate:calc(var(--i) * 100%) 0;transition:translate .44s cubic-bezier(.22,.8,.3,1),scale .44s cubic-bezier(.22,.8,.3,1),background .4s ease-out,border-color .4s,box-shadow .4s ease-out}
+
+
 .tab-pill::before{content:"";position:absolute;left:10%;right:30%;top:7%;height:38%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));opacity:.45}
 .tab-pill::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 50% 125%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
-.tabbar.drag .tab-pill{transform:translateX(var(--x));transition:scale .2s ease-out;scale:var(--sx,1.04) var(--sy,1.03)}
-.tabbar.press:not(.drag) .tab-pill{scale:1.02}
-.tabbar button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 3px;font-size:10.5px;white-space:nowrap;min-width:0;line-height:1.25;color:var(--muted);border-radius:999px;-webkit-tap-highlight-color:transparent;transition:color .2s}
-.tb-ic{position:relative;width:21px;height:21px;display:block}
-.tb-ic .ic{position:absolute;inset:0;width:21px;height:21px;transition:opacity .18s,transform .25s ease-out}
+/* sliding a finger along the bar: the pill swells into a clear lens, bigger than the bar, that magnifies the page under it;
+   letting go, it shrinks back into the pill with a small bounce */
+.tabbar.drag .tab-pill{translate:var(--x) 0;transition:scale .3s cubic-bezier(.3,1.25,.5,1),background-color .28s ease-out,border-color .28s,box-shadow .28s ease-out;scale:var(--sx,1.3) var(--sy,1.42);
+  background-color:rgba(255,255,255,0);
+  box-shadow:inset 2px 3px 2px -1px rgba(255,255,255,.95),inset -2px -3px 4px -1px rgba(43,33,28,.08),inset 0 0 0 2px rgba(255,255,255,.35),inset 0 0 10px rgba(150,190,255,.18),0 12px 28px rgba(43,33,28,.18),0 2px 6px rgba(43,33,28,.10)}
+
+/* at rest the chosen page sits on a flat, soft grey (like LINE); the clear glass only shows while the finger slides */
+.tabbar:not(.drag) .tab-pill{background-color:rgba(43,33,28,.075);border-color:rgba(255,255,255,.35);
+  box-shadow:inset 0 0 0 0 rgba(255,255,255,0),inset 0 0 0 0 rgba(43,33,28,0),inset 0 0 0 0 rgba(255,255,255,0),inset 0 1px 1px rgba(255,255,255,.45),0 0 0 rgba(43,33,28,0),0 0 0 rgba(43,33,28,0)}
+.tabbar:not(.drag) .tab-pill::before,.tabbar:not(.drag) .tab-pill::after{opacity:0}
+.tab-pill::before,.tab-pill::after{transition:opacity .25s}
+.tabbar.drag button.hot{transform:scale(1.12) translateY(-1px)}
+.tabbar.drag button.hot .tb-ic .ic{transform:scale(1.22)}
+.tabbar button{position:relative;z-index:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;font-size:10.5px;white-space:nowrap;min-width:0;line-height:1.25;color:var(--muted);border-radius:999px;-webkit-tap-highlight-color:transparent;transition:color .2s,transform .24s cubic-bezier(.3,1.4,.5,1)}
+.tb-ic{position:relative;width:24px;height:24px;display:block}
+.tb-ic .ic{position:absolute;inset:0;width:24px;height:24px;transition:opacity .18s,transform .25s ease-out}
 .tb-ic .ic+.ic{opacity:0}
 .tabbar button[aria-current="page"],.tabbar button.hot{color:var(--ink);font-weight:600}
 .tabbar button[aria-current="page"] .tb-ic .ic:first-child,.tabbar button.hot .tb-ic .ic:first-child{opacity:0}
@@ -690,13 +704,13 @@ html.kb .tabbar{display:none}
 .page .booking-group{padding:14px 16px}
 .workflow-search,.workflow-search:focus,.workflow-search:focus-visible,.dock .workflow-search:focus,.dock .workflow-search:focus-visible{outline:none!important;box-shadow:0 1px 3px rgba(43,33,28,.08)!important;border-color:transparent!important;background:var(--surface)!important}
 /* add a saved place to the plan: day chips, an optional time, one soft button */
-.tp-wrap{position:relative;display:block;min-width:0}
+
 .soft-btn{border:0;border-radius:999px;min-height:44px;padding:0 14px;background:var(--place-soft);color:var(--place);font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
 .soft-btn:disabled{opacity:.5}
 .item-edit-visible{border:0!important;box-shadow:none!important;background:var(--tile)!important;color:var(--ink)!important;border-radius:999px}
-.tp-wrap{width:50px;flex:none}
+
 .help-page{display:flex;flex-direction:column;gap:14px}
-.help-q{display:flex;flex-direction:column;gap:8px}.help-q>b{font-size:14px;font-weight:600}
+
 .help-start{min-height:50px;font-size:15px;background:var(--ai-soft);color:var(--ai)}
 .help-day{display:flex;flex-direction:column;gap:8px}
 .help-day-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -782,6 +796,13 @@ html.kb .tabbar{display:none}
 .help-note::placeholder{color:var(--muted)}
 .help-note:focus{outline:none;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .help-day-wait{padding:26px 0}
+.help-intro{background:var(--surface);border-radius:20px;padding:14px 16px;box-shadow:var(--lift)}.help-intro b{font-family:var(--display);font-weight:500;font-size:17px}.help-intro p{margin:4px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+.help-go-all{width:100%;min-height:52px;font-size:16px!important}
+.help-page .help-fix{background:var(--ai-soft,#E0ECFF);color:var(--ai,#2B61B2)}.soft-btn:disabled{opacity:.45}
+.help-prog{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.tab{position:relative}.rv-dot{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:9px;background:var(--line)}
+.rv-dot.ok{background:#3E9B3C}.rv-dot.warn{background:#E8820C}.rv-dot.err{background:#C4453B}
+.rv-dot.spin{background:none;border:2px solid var(--line);border-top-color:var(--ai,#2B61B2);width:9px;height:9px;top:4px;right:4px;box-sizing:border-box;animation:spin .8s linear infinite}
 .help-none{margin:4px 0}
 .help-adds{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .help-adds li{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:12px;padding:6px 6px 6px 10px;min-height:40px}
@@ -904,10 +925,10 @@ const IC = {
   search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/>',
   back:'<path d="M15 6l-6 6 6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>', minus:'<path d="M5 12h14"/>',
   sparkF:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z" style="fill:currentColor"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" style="fill:currentColor"/>',
-  homeF:'<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" style="fill:currentColor"/><path d="M9.5 21v-6h5v6" style="stroke:var(--tab-cut);fill:var(--tab-cut)"/>',
-  calendarF:'<rect x="3" y="5" width="18" height="16" rx="2" style="fill:currentColor"/><path d="M7 3v4M17 3v4"/><path d="M3 11h18M7 15h2M13 15h2" style="stroke:var(--tab-cut)"/>',
+  homeF:'<path d="M3 10.1 12 2.8l9 7.3V20a2 2 0 0 1-2 2h-4.5v-6.5h-5V22H5a2 2 0 0 1-2-2z" style="fill:currentColor;fill-rule:evenodd;stroke:none"/>',
+  calendarF:'<path d="M2 7a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z M4 10.2h16v1.6H4z M6.2 14.2h3.6v1.6H6.2z M12.2 14.2h3.6v1.6h-3.6z" style="fill:currentColor;fill-rule:evenodd;stroke:none"/><path d="M7 2.5v3M17 2.5v3"/>',
   ideaF:'<path d="M7 3.5h10a1 1 0 0 1 1 1V21l-6-4-6 4V4.5a1 1 0 0 1 1-1z" style="fill:currentColor"/>',
-  fileF:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" style="fill:currentColor"/><path d="M14 3v5h5" style="stroke:var(--tab-cut)"/><path d="M9 13h6M9 17h4" style="stroke:var(--tab-cut)"/>',
+  fileF:'<path d="M14.4 2H7a3 3 0 0 0-3 3v14a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7.6z M8.2 12.2h7.6v1.6H8.2z M8.2 16.2h4.6v1.6H8.2z" style="fill:currentColor;fill-rule:evenodd;stroke:none"/>',
   chev:'<path d="M9 6l6 6-6 6"/>', home:'<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>', up:'<path d="M6 15l6-6 6 6"/>', down:'<path d="M6 9l6 6 6-6"/>', close:'<path d="M6 6l12 12M18 6L6 18"/>', check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   flight:'<path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>',
   stay:'<path d="M3 19V6"/><path d="M3 15h18v4"/><path d="M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="2"/>',
@@ -922,7 +943,7 @@ const IC = {
   share:'<path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/>',
   copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/>',
   people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><path d="M15.5 14.4c2.3 0 4.1 1.5 4.6 4.1"/>',
-  walletF:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z" style="fill:currentColor"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.3" style="fill:var(--tab-cut);stroke:var(--tab-cut)"/>',
+  walletF:'<path d="M3 7.6A1.6 1.6 0 0 1 4.6 6H18a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a2 2 0 0 1-2-2z M17.3 13.5a1.3 1.3 0 1 0-2.6 0a1.3 1.3 0 1 0 2.6 0z" style="fill:currentColor;fill-rule:evenodd;stroke:none"/><path d="M4 7l11-3v3"/>',
   wallet:'<path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1z"/><path d="M4 7l11-3v3"/><circle cx="16" cy="13.5" r="1.2"/>',
   wifiOff:'<path d="M3 3l18 18"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.9a10 10 0 0 1 5.2-2.7M14.8 10.3A10 10 0 0 1 19 12.9"/><path d="M2 9.3a15 15 0 0 1 4.3-2.6M10.7 5.1A15 15 0 0 1 22 9.3"/><path d="M12 20h.01"/>',
   wxFog:'<path d="M4 9h12M6 13h14M4 17h11"/>',
@@ -1005,7 +1026,6 @@ const KEY = "junbi-app-v1";
 const C = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(_) { return {}; } })();
 C.trips ||= {}; C.items ||= {}; C.myTrips ||= []; C.outbox ||= []; C.revisions ||= {};
 const subs = new Set();
-let saveT = null;
 function persist(){
   try { localStorage.setItem(KEY, JSON.stringify(C)); S.localSaveError=false; }
   catch(_){ S.localSaveError=true; }
@@ -1215,6 +1235,7 @@ document.addEventListener("scroll", e => { if(e.target && e.target.classList && 
 document.addEventListener("touchstart", e => { if(e.target.closest && e.target.closest(".dock-body")) panelScrollAt = Date.now(); }, {passive:true, capture:true});
 function softRender(){
   if(busyForm()) return;
+  if(typeof PLACE_DRAG !== "undefined" && PLACE_DRAG && Date.now() - PLACE_DRAG.at < 15000){ clearTimeout(softRender.t); softRender.t = setTimeout(softRender, 400); return; }
   if(Date.now() - panelScrollAt < 1500){ clearTimeout(softRender.t); softRender.t = setTimeout(softRender, 1600); return; }
   render();
 }
@@ -1348,23 +1369,6 @@ function vHome(){
     ${!JunbiBackend.aiKey() && !S.aiCardHidden ? `<button class="ai-card" data-act="ai-setup">${ic("spark",22)}<span class="grow"><b>เชื่อม AI ฟรี</b><br><span class="muted small">ให้แอปอ่านตั๋ว ช่วยดูแผน และแปลภาษาให้ ตั้งครั้งเดียว 1 นาที</span></span>${ic("chev")}</button>` : ""}
     ${!CONNECTED ? `<p class="note">${ic("info",20)}<span>ยังไม่ได้เชื่อม Google Sheet ข้อมูลอยู่ในเครื่องนี้เท่านั้น</span></p>` : ""}
   </main>`;
-}
-function vTripMenu(s){
-  const t = S.trips.find(x => x.id === s.id); if(!t) return "";
-  const owner = t.ownerId === S.me;
-  const word = owner ? "ลบทริป" : "ออกจากทริป";
-  const warn = owner ? "แผน เที่ยวบิน และที่พักทั้งหมดในทริปนี้จะหายไป ทุกคนในทริปจะไม่เห็นอีก" : "ทริปนี้จะหายจากรายการของคุณ เพื่อนในทริปยังเห็นตามเดิม";
-  return `<div class="scrim" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t.name)}" data-stop="1">
-    <div class="hd"><h2>${esc(t.name)}</h2><button class="round" data-act="close-sheet" aria-label="ปิด">${ic("close")}</button></div>
-    <p class="muted small" style="margin-top:-8px">${esc(rangeLabel(t))}</p>
-    ${s.confirm ? `<div class="err stack" style="gap:12px" role="alert"><span><b>${word}?</b> ${warn}</span>
-        <div class="grid2"><button class="pill-btn" style="justify-content:center" data-act="sheet-confirm-no" ${s.busy?"disabled":""}>ยกเลิก</button>
-        <button class="pill-btn" style="justify-content:center;background:var(--danger);color:var(--surface)" data-act="${owner?"trip-delete":"trip-leave"}" ${s.busy?"disabled":""}>${s.busy?"กำลังดำเนินการ…":word}</button></div></div>`
-      : `<div class="menu">
-        <button data-act="open" data-id="${esc(t.id)}">${ic("chev",20)}เปิดทริป</button>
-        <button data-act="menu-invite" data-id="${esc(t.id)}">${ic("users",20)}ชวนเพื่อน</button>
-        <button class="danger" data-act="sheet-confirm">${ic("close",20)}${word}</button></div>`}
-  </div></div>`;
 }
 
 /* share a link that gives a friend their own copy of the plan (places, ideas, travel, notes; no bookings or expenses) */
@@ -1678,41 +1682,59 @@ function filteredIdeas(){return S.items.filter(i => i.type === "idea" && (!S.ide
 function selectTab(k, landed){
   const cur = ["planning","idea","info","money","help"].includes(S.catTab) ? S.catTab : "";
   k = k || "";
-  S.tabFrom = landed ? TRIP_TABS.findIndex(x => x[0] === k) : Math.max(0, TRIP_TABS.findIndex(x => x[0] === cur));
+  /* the page changes at once; the pill carries on from exactly where it is on screen (part way through its move) to the new tab */
+  const old = document.querySelector(".tabbar .tab-pill")?.getBoundingClientRect();
+  S.tabFrom = null;
   hmTabAnim(cur, k);
   S.catTab = k; S.sheet = null; S.dockHidden = false;
   if(k === "planning") S.planner ||= {query:"", filter:""};
   render(); if(k !== cur) window.scrollTo(0,0);
-  requestAnimationFrame(() => requestAnimationFrame(() => { const bar = document.querySelector(".tabbar"); if(bar){ const pill = bar.querySelector(".tab-pill"); if(!landed && k !== cur && pill) pill.classList.add("flow"); bar.style.setProperty("--i", bar.dataset.to); } S.tabFrom = null; }));
+  const pill = document.querySelector(".tabbar .tab-pill");
+  if(old && pill && old.width){ const r = pill.getBoundingClientRect(), i = +pill.parentElement.dataset.to;
+    const dx = (old.left + old.width / 2) - (r.left + r.width / 2);
+    if(Math.abs(dx) > 1 || Math.abs(old.width - r.width) > 1){
+      pill.style.transition = "none"; pill.style.translate = `calc(${i * 100}% + ${dx.toFixed(1)}px) 0`; pill.style.scale = `${(old.width / r.width).toFixed(3)} ${(old.height / r.height).toFixed(3)}`;
+      pill.getBoundingClientRect(); pill.style.transition = ""; pill.style.translate = ""; pill.style.scale = ""; } }
 }
 /* slide a finger along the bar: the pill follows, lifting the finger opens that page */
 const TB = {on:false, moved:false, x:0, start:0, cell:0, max:0, suppress:false, raf:0};
 function tabHot(bar, n){ bar.querySelectorAll("button").forEach(b => b.classList.toggle("hot", +b.dataset.n === n)); }
-document.addEventListener("pointerdown", e => { const bar = e.target.closest?.(".tabbar"); if(!bar) return;
-  const r = bar.getBoundingClientRect(); TB.cell = (r.width - 8) / TRIP_TABS.length; TB.max = TB.cell * (TRIP_TABS.length - 1);
-  TB.on = true; TB.moved = false; TB.x = e.clientX; TB.lx = e.clientX; TB.t = 0; TB.start = (+getComputedStyle(bar).getPropertyValue("--i") || 0) * TB.cell;
-  bar.classList.add("press"); });
-document.addEventListener("pointermove", e => { if(!TB.on) return; const bar = document.querySelector(".tabbar"); if(!bar) return;
-  if(!TB.moved && Math.abs(e.clientX - TB.x) > 6){ TB.moved = true; bar.style.setProperty("--x", TB.start + "px"); bar.classList.add("drag"); }
-  if(!TB.moved) return;
-  /* the lens sticks to the finger, with a little resistance past either end */
-  let x = TB.start + (e.clientX - TB.x);
-  if(x < 0) x = Math.max(-4, x / 6); else if(x > TB.max) x = Math.min(TB.max + 4, TB.max + (x - TB.max) / 6);
-  /* a drop stretches the faster it moves, and rounds up again when the finger rests */
-  const now = performance.now(), v = TB.t ? (e.clientX - TB.lx) / Math.max(1, now - TB.t) : 0; TB.t = now; TB.lx = e.clientX;
-  const st = Math.min(.08, Math.abs(v) * .06);
-  cancelAnimationFrame(TB.raf); clearTimeout(TB.rest);
-  TB.raf = requestAnimationFrame(() => { bar.style.setProperty("--x", x + "px"); bar.style.setProperty("--sx", (1.04 + st).toFixed(3)); bar.style.setProperty("--sy", (1.03 - st * .4).toFixed(3)); tabHot(bar, Math.round(Math.max(0, Math.min(TB.max, x)) / TB.cell)); });
-  TB.rest = setTimeout(() => { bar.style.setProperty("--sx", "1.04"); bar.style.setProperty("--sy", "1.03"); }, 90); });
-function tabRelease(e, cancel){ if(!TB.on) return; TB.on = false; cancelAnimationFrame(TB.raf);
+/* like LINE: the moment a finger touches the bar, the grey pill swells into a clear lens and springs to the finger;
+   it follows the finger on a soft spring (it lags a touch, overshoots a little and squashes as it moves, so it feels
+   sticky and squishy), and letting go settles it (grey again) on that page. A quick tap lets the lens arrive first. */
+function tabSpring(){
+  const bar = document.querySelector(".tabbar"); if(!bar){ TB.anim = 0; return; }
+  TB.vx = (TB.vx + (TB.target - TB.px) * .14) * .56; TB.px += TB.vx;            // spring towards the finger
+  const st = Math.min(.22, Math.abs(TB.vx) * .022);                              // moving fast: wider and flatter
+  const edge = (1.3 + st - 1) * TB.cell / 2 - 3;                                  // the swollen lens stays inside the bar, even at the ends
+  bar.style.setProperty("--x", Math.max(edge, Math.min(TB.max - edge, TB.px)).toFixed(2) + "px");
+  bar.style.setProperty("--sx", (1.3 + st).toFixed(3)); bar.style.setProperty("--sy", (1.42 - st * .7).toFixed(3));
+  tabHot(bar, Math.round(Math.max(0, Math.min(TB.max, TB.target)) / TB.cell));   // only the tab under the finger turns dark, not each one the lens passes
+  if(TB.on || Math.abs(TB.vx) > .05 || Math.abs(TB.target - TB.px) > .3) TB.anim = requestAnimationFrame(tabSpring); else TB.anim = 0;
+}
+document.addEventListener("pointerdown", e => { const bar = e.target.closest?.(".tabbar"); if(!bar || e.button > 0) return;
+  const r = bar.getBoundingClientRect(); TB.cell = (r.width - 8) / TRIP_TABS.length; TB.max = TB.cell * (TRIP_TABS.length - 1); TB.left = r.left + 4;
+  const at = Math.max(0, Math.min(TB.max, e.clientX - TB.left - TB.cell / 2));
+  TB.on = true; TB.moved = true; TB.x = e.clientX; TB.down = performance.now(); TB.far = 0; clearTimeout(TB.done);
+  if(!bar.classList.contains("drag")){ TB.px = (+getComputedStyle(bar).getPropertyValue("--i") || 0) * TB.cell; TB.vx = 0; }   // from where the pill is
+  TB.target = at; bar.style.setProperty("--x", TB.px + "px"); bar.classList.add("drag");
+  if(!TB.anim) TB.anim = requestAnimationFrame(tabSpring); });
+document.addEventListener("pointermove", e => { if(!TB.on) return;
+  TB.far = Math.max(TB.far, Math.abs(e.clientX - TB.x));
+  let x = e.clientX - TB.left - TB.cell / 2;
+  if(x < 0) x = Math.max(-6, x / 5); else if(x > TB.max) x = Math.min(TB.max + 6, TB.max + (x - TB.max) / 5);   // a little give past the ends
+  TB.target = x; if(!TB.anim) TB.anim = requestAnimationFrame(tabSpring); });
+function tabRelease(e, cancel){ if(!TB.on) return; TB.on = false;
   const bar = document.querySelector(".tabbar"); if(!bar) return; bar.classList.remove("press");
-  if(!TB.moved) return;
-  const x = parseFloat(bar.style.getPropertyValue("--x")) || 0, n = cancel ? +bar.dataset.to : Math.round(Math.max(0, Math.min(TB.max, x)) / TB.cell);
+  const n = cancel ? +bar.dataset.to : Math.round(Math.max(0, Math.min(TB.max, TB.target)) / TB.cell);
+  TB.suppress = true; setTimeout(() => TB.suppress = false, 500);
+  /* landing is one movement: from wherever the lens is, it travels to the tab while it shrinks and turns grey */
+  cancelAnimationFrame(TB.anim); TB.anim = 0;
   bar.querySelectorAll("button").forEach(b => b.setAttribute("aria-current", +b.dataset.n === n ? "page" : "false"));
-  clearTimeout(TB.rest); bar.style.removeProperty("--sx"); bar.style.removeProperty("--sy");
+  bar.style.removeProperty("--sx"); bar.style.removeProperty("--sy");
   bar.style.setProperty("--i", n); bar.classList.remove("drag"); bar.style.removeProperty("--x"); tabHot(bar, -1);
-  TB.suppress = true; setTimeout(() => TB.suppress = false, 400);
-  if(!cancel) setTimeout(() => selectTab(TRIP_TABS[n][0], true), 310); }
+  if(!cancel && TRIP_TABS[n][0] !== curTab()) requestAnimationFrame(() => selectTab(TRIP_TABS[n][0], true));   // the page changes right away; the pill finishes its landing over it
+}
 document.addEventListener("pointerup", e => tabRelease(e, false));
 document.addEventListener("pointercancel", e => tabRelease(e, true));
 document.addEventListener("click", e => { if(TB.suppress && e.target.closest?.(".tabbar")){ e.preventDefault(); e.stopImmediatePropagation(); TB.suppress = false; } }, true);
@@ -1884,20 +1906,39 @@ const WX_KEY = "junbi-app-wx";
 const WX = (() => { try { return JSON.parse(localStorage.getItem(WX_KEY)) || {}; } catch(_){ return {}; } })();
 WX.spots ||= {}; WX.geo ||= {};
 const wxSave = () => { try { localStorage.setItem(WX_KEY, JSON.stringify(WX)); } catch(_){} };
-/* where a day is: its places, else the hotel that night, else anywhere in the trip, else the trip's name looked up */
+/* where a day is: the main spot among that day's places (the one in the middle of them, so a single far-off stop
+   doesn't decide), else the hotel that night, else anywhere in the trip, else the trip's name looked up */
 function wxSpot(date){
-  const has = i => i.data && i.data.lat !== "" && i.data.lat != null && isFinite(+i.data.lat) && isFinite(+i.data.lon);
-  const p = S.items.find(i => i.type === "place" && i.date === date && has(i))
+  const has = i => !!llOf(i.data), at = i => ({lat:+(+i.data.lat).toFixed(2), lon:+(+i.data.lon).toFixed(2)});
+  const ps = S.items.filter(i => i.type === "place" && i.date === date && has(i));
+  if(ps.length){
+    const mid = k => { const v = ps.map(i => +i.data[k]).sort((a, b) => a - b); return v[v.length >> 1]; }, mla = mid("lat"), mlo = mid("lon");
+    return at(ps.reduce((b, i) => Math.hypot(+i.data.lat - mla, +i.data.lon - mlo) < Math.hypot(+b.data.lat - mla, +b.data.lon - mlo) ? i : b));
+  }
+  const p = S.items.find(i => i.type === "stay" && i.date <= date && (i.endDate || i.date) > date && has(i))
     || S.items.find(i => i.type === "stay" && i.date <= date && (i.endDate || i.date) >= date && has(i))
     || S.items.find(i => ["place", "stay", "idea"].includes(i.type) && has(i));
-  if(p) return {lat:+(+p.data.lat).toFixed(2), lon:+(+p.data.lon).toFixed(2)};
+  if(p) return at(p);
   const g = WX.geo[wxName()]; return g && g.lat != null ? g : null;
+}
+/* the forecast days' places and hotels that have no pin yet: look them up once (same lookup the map uses) */
+const WXF = new Set();
+async function wxFill(dates){
+  if(!CONNECTED || !S.trip) return false;
+  const need = S.items.filter(i => (i.type === "place" && dates.includes(i.date) || i.type === "stay" && dates.some(d => i.date <= d && (i.endDate || i.date) >= d))
+    && !llOf(i.data) && !WXF.has(i.id)).map(i => i.id).slice(0, 60);
+  if(!need.length) return false; need.forEach(id => WXF.add(id));
+  let changed = false;
+  try { const r = await api("placeCoords", {tripId:S.trip.id, ids:need});
+    for(const [id, ll] of Object.entries(r.coords || {})){ const it = S.items.find(i => i.id === id); if(it && !llOf(it.data)){ it.data = {...(it.data || {}), lat:ll.lat, lon:ll.lon}; changed = true; } } } catch(_){}
+  return changed;
 }
 const wxName = () => String((S.trip && (S.trip.destination || S.trip.name)) || "").replace(/\d{4}|\d+\s*(วัน|days?)/gi, "").replace(/ทริป|trip/gi, "").trim();
 async function wxLoad(){
   const t = S.trip; if(!t || !navigator.onLine) return;
   const dates = tripDates(t), first = today(), last = addDays(first, 15);
   const want = dates.filter(d => d >= first && d <= last); if(!want.length) return;
+  await wxFill(want);
   const name = wxName();
   if(!S.items.some(i => i.data && i.data.lat != null && i.data.lat !== "") && name && !WX.geo[name]){
     try { const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + encodeURIComponent(name)).then(r => r.json());
@@ -2192,33 +2233,38 @@ function helpRows(date){
       title:it.type === "move" && d.from && d.to ? d.from + " → " + d.to : (e.title || it.title), note:it.type === "place" ? s_(it.sub) : ""};
   });
 }
+/* Plan review: AI looks at one day per request, three at a time, starting with the day on screen;
+   each day appears as soon as it is ready (h.dayState: wait → busy → done / err) instead of after the whole trip */
 async function helpRun(oneDay){
-  const h = helpState(), t = S.trip; if(!t || h.step === "loading" || h.busyDay) return;
+  const h = helpState(), t = S.trip; if(!t || h.running) return;
   try { localStorage.setItem(helpPrefsKey(), JSON.stringify({pace:h.pace, adults:h.adults, children:h.children, elders:h.elders, interests:h.interests, likeNote:s_(h.likeNote)})); } catch(_){}
-  const dates = oneDay ? [oneDay] : tripDates(t), note = oneDay ? s_((h.notes || {})[oneDay]) : "";
-  if(oneDay && h.result) h.busyDay = oneDay; else h.step = "loading";
-  h.err = ""; h.ctl = new AbortController(); render();
-  try {
-    const res = await planCall(h, "planReview", {tripId:t.id, prefs:{pace:h.pace, adults:h.adults, children:h.children, elders:h.elders, interests:s_(h.likeNote) ? [...h.interests, s_(h.likeNote)] : h.interests, ...(note ? {note} : {})}, days:dates.map(date => ({date, rows:helpRows(date), weather:wxText(date)}))});
-    if(S.help !== h) return;
-    if(h.result)h.result.revision=res.revision;
-    if(h.busyDay){
-      const got = (res.days || []).find(d => d.date === oneDay) || {date:oneDay, summary:"", tips:[]};
-      const i = h.result.days.findIndex(d => d.date === oneDay);
-      if(i >= 0) h.result.days[i] = got; else h.result.days.push(got);
-      h.busyDay = null;
-    } else {
-      h.result = res; h.step = "result";
-      // open on the first day that has something to fix
-      const all = tripDates(t), first = res.days.find(d => d.tips.some(tp => tp.kind !== "good"));
-      if(first && !(res.days.find(d => d.date === all[S.day]) || {tips:[]}).tips.some(tp => tp.kind !== "good")) S.day = Math.max(0, all.indexOf(first.date));
-    }
+  const all = tripDates(t), here = all[S.day] || all[0];
+  const dates = oneDay ? [oneDay] : [here, ...all.filter(d => d !== here)];
+  if(!oneDay || !h.result){ h.result = {days:[], revision:h.result?.revision || null}; h.dayState = {}; all.forEach(d => h.dayState[d] = "wait"); }
+  dates.forEach(d => h.dayState[d] = "wait");
+  h.step = "result"; h.err = ""; h.running = true; if(!h.ctl || h.ctl.signal.aborted) h.ctl = new AbortController();
+  render();
+  const prefsFor = date => { const note = s_((h.notes || {})[date]); return {pace:h.pace, adults:h.adults, children:h.children, elders:h.elders, interests:s_(h.likeNote) ? [...h.interests, s_(h.likeNote)] : h.interests, ...(note ? {note} : {})}; };
+  const queue = dates.slice(), errs = [];
+  const one = async date => {
+    h.dayState[date] = "busy"; render();
+    try {
+      const res = await planCall(h, "planReview", {tripId:t.id, prefs:prefsFor(date), days:[{date, rows:helpRows(date), weather:wxText(date)}]});
+      if(S.help !== h) return;
+      const got = (res.days || []).find(d => d.date === date) || {date, summary:"", tips:[]};
+      const i = h.result.days.findIndex(d => d.date === date); if(i >= 0) h.result.days[i] = got; else h.result.days.push(got);
+      if(res.revision) h.result.revision = res.revision;
+      h.dayState[date] = "done";
+    } catch(e){ if(S.help !== h) return; h.dayState[date] = e && e.code === "cancelled" ? "wait" : "err"; errs.push(e); }
     render();
-  } catch(e){
-    if(S.help !== h) return;
-    h.busyDay = null;
-    h.step = h.result ? "result" : "ask"; h.err = e && e.code === "cancelled" ? "" : String(e && e.code) === "rate_limited" ? "AI ใช้ครบโควตาของบัญชีนี้แล้ว ลองใหม่ภายหลัง" : /^ai_error_5|ai_busy/.test(String(e && e.code)) ? "ตอนนี้ AI ใช้งานหนาแน่น ลองใหม่อีกสักครู่นะครับ" : aiErr(e); render();
-  }
+  };
+  const worker = async () => { while(queue.length && !h.ctl.signal.aborted && S.help === h) await one(queue.shift()); };
+  await Promise.all([worker(), worker(), worker()]);
+  if(S.help !== h) return;
+  h.running = false; if(h.ctl.signal.aborted) h.ctl = null;
+  const e = errs.find(x => x && x.code !== "cancelled" && x.code !== "missing_GEMINI_API_KEY" && x.code !== "bad_ai_key");   // no-key errors open the AI setup sheet instead
+  if(e && !dates.some(d => h.dayState[d] === "done")) h.err = String(e.code) === "rate_limited" ? "AI ใช้ครบโควตาของบัญชีนี้แล้ว ลองใหม่ภายหลัง" : /^ai_error_5|ai_busy/.test(String(e.code)) ? "ตอนนี้ AI คนใช้เยอะ ลองใหม่อีกครั้ง" : e.code === "offline" ? "ต้องต่ออินเทอร์เน็ตก่อน" : "AI ดูแผนไม่สำเร็จ ลองใหม่อีกครั้ง";
+  render();
 }
 async function helpFix(di,ti,fi){
   const h=S.help,t=S.trip,tip=h&&h.result&&h.result.days[di]?.tips[ti];if(!tip||tip.applied||tip.busy||!t)return;
@@ -2247,7 +2293,7 @@ function vHelpPage(){
   const h = helpState(), dates = tripDates(S.trip);
   h.notes ||= {};
   const wrap = body => `<div class="help-page">${body}</div>`;
-  if(h.step === "loading") return wrap(`<div class="ai-wait"><div class="spinner" role="status" aria-label="กำลังอ่านแผน"></div><p>AI กำลังอ่านแผนทั้ง ${dates.length} วัน…</p><p class="muted small">ใช้เวลาประมาณ 20 วินาที – 2 นาที</p><button class="link-btn" data-act="help-stop">หยุด</button></div>`);
+  const noteBox = d => `<textarea class="grow-area help-note" rows="1" maxlength="300" placeholder="บอก AI วันที่ ${parseD(d).getDate()} เช่น ไม่อยากเดินเยอะ" data-bind="help:notes.${esc(d)}" aria-label="ข้อความถึง AI สำหรับวันนี้">${esc((h.notes || {})[d] || "")}</textarea>`;
   if(h.step === "result" && h.result){
     const date = dates[S.day] || dates[0], di = h.result.days.findIndex(d => d.date === date), day = di >= 0 ? h.result.days[di] : null;
     const tipHtml = (tp, ti) => { const [icn, tone, label] = HELP_KIND[tp.kind] || HELP_KIND.tip;
@@ -2257,20 +2303,33 @@ function vHelpPage(){
             ${tp.applied ? `<span class="help-done">${ic("check",14)}เพิ่มลงแผนแล้ว</span>` : `<button type="button" class="soft-btn help-fix" data-act="help-fix" data-i="${di}" data-j="${ti}" ${tp.busy ? "disabled" : ""}>${tp.busy ? "กำลังเพิ่ม…" : "เพิ่มทั้งหมด"}</button>`}</div></div>`;
           return `<div class="help-tip${tp.applied ? " done" : ""}"><span class="thumb-sm ${tone}" aria-hidden="true">${ic(icn,16)}</span><div class="grow"><span class="help-kind">${esc(label)}</span><p>${esc(tp.text)}</p>
             ${tp.fix.length ? (tp.applied ? `<span class="help-done">${ic("check",14)}แก้แล้ว</span>` : `<button type="button" class="soft-btn help-fix" data-act="help-fix" data-i="${di}" data-j="${ti}" ${tp.busy ? "disabled" : ""}>${tp.busy ? "กำลังแก้…" : "แก้ให้เลย"}</button>`) : ""}</div></div>`; };
-    const busy = h.busyDay === date;
-    const body = busy ? `<div class="ai-wait help-day-wait"><div class="spinner" role="status" aria-label="กำลังอ่านแผน"></div><p>AI กำลังดูวันนี้อีกรอบ…</p><button class="link-btn" data-act="help-stop">หยุด</button></div>`
-      : day && day.tips.length ? day.tips.map(tipHtml).join("") : `<p class="muted small help-none">ไม่มีคำแนะนำสำหรับวันนี้</p>`;
+    const st = (h.dayState || {})[date] || "wait", n = dates.length, done = dates.filter(d => (h.dayState || {})[d] === "done").length;
+    const body = st === "done" ? (day && day.tips.length ? day.tips.map(tipHtml).join("") : `<p class="muted small help-none">ไม่มีคำแนะนำสำหรับวันนี้</p>`)
+      : st === "err" || (st === "wait" && !h.running) ? `<p class="muted small help-none">${st === "err" ? "AI ดูวันนี้ไม่สำเร็จ" : "ยังไม่ได้ดูวันนี้"}</p>`
+      : `<div class="ai-wait help-day-wait"><div class="spinner" role="status" aria-label="กำลังดูแผนวันนี้"></div><p>${st === "busy" ? "AI กำลังดูวันนี้…" : "รอคิว อีกสักครู่จะถึงวันนี้"}</p></div>`;
     return wrap(`${h.err ? `<div class="err" role="alert">${esc(h.err)}</div>` : ""}
-      <section class="help-day"><div class="help-day-h"><button type="button" class="help-go" data-act="help-goto" data-d="${esc(date)}"><b>วันที่ ${S.day + 1} · ${esc(dShort(date))}</b>${ic("chev",16)}</button>${day && day.summary && !busy ? `<span class="help-sum">${esc(day.summary)}</span>` : ""}</div>${body}</section>
-      <textarea class="grow-area help-note" rows="1" maxlength="300" placeholder="ข้อความถึง AI เช่น ไม่อยากเดินเยอะ" data-bind="help:notes.${esc(date)}" aria-label="ข้อความถึง AI สำหรับวันนี้">${esc((h.notes || {})[date] || "")}</textarea>
-      ${helpButtons(h, date)}`);
+      ${h.running ? `<div class="help-prog" role="status"><span class="spinner sm" aria-hidden="true"></span><span class="grow">ดูแล้ว ${done} จาก ${n} วัน · วันที่เหลือจะขึ้นมาเรื่อยๆ</span><button type="button" class="link-btn" data-act="help-stop">หยุด</button></div>` : ""}
+      <section class="help-day"><div class="help-day-h"><button type="button" class="help-go" data-act="help-goto" data-d="${esc(date)}"><b>วันที่ ${S.day + 1} · ${esc(dShort(date))}</b>${ic("chev",16)}</button>${day && day.summary && st === "done" ? `<span class="help-sum">${esc(day.summary)}</span>` : ""}</div>${body}</section>
+      ${noteBox(date)}
+      ${reviewBtns(date, h.running)}`);
   }
-  const date = dates[S.day] || dates[0] || "";
+  if(!dates.length) return wrap(`<p class="muted small">ตั้งวันเที่ยวก่อน</p>`);
   return wrap(`${h.err ? `<div class="err" role="alert">${esc(h.err)}</div>` : ""}
-    ${date ? `<textarea class="grow-area help-note" rows="1" maxlength="300" placeholder="ข้อความถึง AI เช่น ไม่อยากเดินเยอะ" data-bind="help:notes.${esc(date)}" aria-label="ข้อความถึง AI สำหรับวันนี้">${esc((h.notes || {})[date] || "")}</textarea>${helpButtons(h, date)}` : `<p class="muted small">ตั้งวันเที่ยวก่อน</p>`}`);
+    <div class="help-intro"><b>ให้ AI ช่วยดูแผน</b><p>AI จะดูทีละวันว่าแน่นไป ไม่ทันเวลา หรือขาดมื้อไหม แล้วแนะนำพร้อมปุ่มแก้ให้</p></div>
+    ${noteBox(dates[S.day] || dates[0])}
+    ${reviewBtns(dates[S.day] || dates[0], h.running)}`);
 }
-function helpButtons(h, date){
-  return `<div class="help-actions ai-btns"><button type="button" class="soft-btn" data-act="help-day-run" data-d="${esc(date)}" ${h.busyDay || h.step === "loading" ? "disabled" : ""}>${ic("spark",16)}วันที่ ${parseD(date).getDate()}</button><button type="button" class="soft-btn help-again" data-act="help-run" ${h.busyDay || h.step === "loading" ? "disabled" : ""}>${ic("spark",16)}ทั้งหมด</button></div>`;
+/* the same two buttons as แนะนำ: review the day on screen, or every day */
+function reviewBtns(date, busy){
+  return `<div class="help-actions ai-btns"><button type="button" class="soft-btn" data-act="help-day-run" data-d="${esc(date)}" ${busy ? "disabled" : ""}>${ic("spark",16)}วันที่ ${parseD(date).getDate()}</button><button type="button" class="soft-btn help-again" data-act="help-run" ${busy ? "disabled" : ""}>${ic("spark",16)}ทั้งหมด</button></div>`;
+}
+/* the day strip on the review page: a dot per day shows how the review of that day stands */
+function helpDot(date){
+  const h = S.catTab === "help" && S.aiMode === "review" && S.help && S.trip && S.help.tripId === S.trip.id && S.help.dayState ? S.help : null;
+  const st = h && h.dayState[date]; if(!st) return "";
+  if(st === "busy") return `<i class="rv-dot spin" aria-hidden="true"></i>`;
+  if(st === "done"){ const d = (h.result?.days || []).find(x => x.date === date), warn = d && d.tips.some(tp => tp.kind !== "good" && !tp.applied); return `<i class="rv-dot ${warn ? "warn" : "ok"}" aria-hidden="true"></i>`; }
+  return `<i class="rv-dot ${st === "err" ? "err" : "wait"}" aria-hidden="true"></i>`;
 }
 /* trip days laid out as a Sunday-first calendar, 7 per row */
 /* trip days laid out as a Sunday-first calendar, 7 per row.
@@ -2283,7 +2342,7 @@ function calendar(dates){
   const trail = (7 - (lead + dates.length) % 7) % 7;
   const after = Array.from({length:trail}, (_,k) => addDays(last, k + 1));
   const out = x => `<span class="tab out" aria-hidden="true"><b>${parseD(x).getDate()}</b></span>`;
-  const cells = [...before.map(out), ...dates.map((x,i) => `<button class="tab${x < today() ? " past" : ""}" role="tab" aria-selected="${i===S.day}" aria-label="วันที่ ${i+1} ${esc(dLong(x))}${x < today() ? " ผ่านไปแล้ว" : ""}" data-act="day" data-i="${i}"><b>${parseD(x).getDate()}</b>${parseD(x).getDate()===1 || i===0 ? `<span>${MON[parseD(x).getMonth()]}</span>` : ""}</button>`), ...after.map(out)];
+  const cells = [...before.map(out), ...dates.map((x,i) => `<button class="tab${x < today() ? " past" : ""}" role="tab" aria-selected="${i===S.day}" aria-label="วันที่ ${i+1} ${esc(dLong(x))}${x < today() ? " ผ่านไปแล้ว" : ""}" data-act="day" data-i="${i}">${helpDot(x)}<b>${parseD(x).getDate()}</b>${parseD(x).getDate()===1 || i===0 ? `<span>${MON[parseD(x).getMonth()]}</span>` : ""}</button>`), ...after.map(out)];
   const weeks = Math.ceil(cells.length / 7), long = dates.length > 14;
   const head = `<div class="cal-head" aria-hidden="true">${DOW.map(d => `<span>${d}</span>`).join("")}</div>`;
   if(!long) return `<div class="cal">${head}<div class="tabs" role="tablist" aria-label="เลือกวัน">${cells.join("")}</div></div>`;
@@ -2568,6 +2627,10 @@ function dmLabels(){
     if(hit) b.classList.add("off"); else shown.push(r); }
 }
 function dmAttribSmall(){ const a = DM.box?.querySelector(".maplibregl-ctrl-attrib.maplibregl-compact"); if(a){ a.removeAttribute("open"); a.classList.remove("maplibregl-compact-show"); } }
+/* the chosen leg in orange on top; the other legs step back a little */
+function dmHi(leg){ const f = ["==", ["get", "id"], leg || ""];
+  DM.map.setFilter("leg-hi", f); DM.map.setFilter("leg-hi-edge", f);
+  DM.map.setPaintProperty("leg-ride", "line-opacity", leg ? .45 : 1); DM.map.setPaintProperty("leg-ride-edge", "line-opacity", leg ? .45 : 1); }
 /* map mode: the trip header shows the day on a map */
 const dmCtx = () => document.getElementById("hm-slot") && S.hm?.date ? S.hm : null;
 const dmPad = () => ({top:90, bottom:30, left:44, right:44});
@@ -2633,8 +2696,12 @@ async function dayMapMount(){
     DM.map.on("resize", dmAttribSmall); DM.map.on("moveend", dmLabels); DM.map.once("load", dmAttribSmall);
     await DM.ready;
     DM.map.addSource("legs", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
-    DM.map.addLayer({id:"leg-ride", type:"line", source:"legs", layout:{"line-cap":"round", "line-join":"round"}, paint:{"line-color":"#17808A", "line-width":2.5, "line-opacity":.85, "line-dasharray":[2, 1.6]}});
-    DM.map.addLayer({id:"leg-hi", type:"line", source:"legs", filter:["==", ["get", "id"], ""], layout:{"line-cap":"round", "line-join":"round"}, paint:{"line-color":"#FF8A00", "line-width":3.5, "line-dasharray":[2, 1.4]}});
+    /* solid routes with a darker edge, like Google Maps: the edge underneath, the colour on top */
+    const R = {"line-cap":"round", "line-join":"round"};
+    DM.map.addLayer({id:"leg-ride-edge", type:"line", source:"legs", layout:R, paint:{"line-color":"#4F6488", "line-width":7}});
+    DM.map.addLayer({id:"leg-ride", type:"line", source:"legs", layout:R, paint:{"line-color":"#7F95B8", "line-width":4.5}});
+    DM.map.addLayer({id:"leg-hi-edge", type:"line", source:"legs", filter:["==", ["get", "id"], ""], layout:R, paint:{"line-color":"#B85A00", "line-width":8}});
+    DM.map.addLayer({id:"leg-hi", type:"line", source:"legs", filter:["==", ["get", "id"], ""], layout:R, paint:{"line-color":"#FF9A1F", "line-width":5.5}});
   }
   await DM.ready; if(!DM.map.getSource("legs")) return;   // another redraw is still setting the map up
   DM.box.classList.remove("wait");   // the first map fades in once it is ready
@@ -2645,7 +2712,7 @@ async function dayMapMount(){
   const nLL = stops.filter(x => x.ll).length;
   if(sig === DM.sig) return; const moved = DM.date !== s.date || DM.nLL !== nLL || DM.where !== where; DM.where = where; DM.nLL = nLL; DM.sig = sig; DM.date = s.date; DM.stops = stops;
   DM.map.getSource("legs").setData({type:"FeatureCollection", features:lines});
-  DM.map.setFilter("leg-hi", ["==", ["get", "id"], s.leg || ""]); DM.map.setPaintProperty("leg-ride", "line-opacity", s.leg ? .3 : .85);
+  dmHi(s.leg);
   DM.markers.forEach(m => m.remove()); DM.markers = [];
   const placed = new Set();
   for(const x of stops){ if(!x.ll || placed.has(x.id)) continue; placed.add(x.id);
@@ -2683,7 +2750,7 @@ function dayMapLeg(id){
   s.leg = s.leg === id ? "" : id; DM.legShown = s.leg;   // tap again to see the whole day
   hmMark();
   if(!DM.map || DM.where !== (s === S.hm ? "head" : "sheet")) return;
-  DM.map.setFilter("leg-hi", ["==", ["get", "id"], s.leg || ""]);
+  dmHi(s.leg);
   DM.map.setPaintProperty("leg-ride", "line-opacity", s.leg ? .3 : .85);
   const f = s.leg && dayMapData(s.date).lines.find(x => x.properties.id === s.leg), pts = f ? f.geometry.coordinates : DM.stops.filter(x => x.ll).map(x => x.ll);
   if(pts.length){ const b = pts.reduce((b, p) => b.extend(p), new maplibregl.LngLatBounds(pts[0], pts[0])); DM.map.fitBounds(b, {padding:dmPad(s), maxZoom:16}); }
@@ -3004,26 +3071,38 @@ function plannerIdeas(s){
   const query=(s.query||'').trim().toLocaleLowerCase();
   return S.items.filter(i=>i.type==='idea'&&(!s.filter||(i.data||{}).kind===s.filter)&&(!query||(briefName(i.title)+' '+(i.data||{}).kind).toLocaleLowerCase().includes(query)));
 }
+/* a place just added: clear the category filter, scroll the list to it and light it up for a moment, so it is never lost at the bottom */
+const justAdded=id=>S.flash&&S.flash.ids.includes(id)&&Date.now()<S.flash.until;
+function revealAdded(ids){
+  ids=[].concat(ids).filter(Boolean);if(!ids.length)return;
+  if(S.planner)S.planner.filter='';S.flash={ids,until:Date.now()+2600};render();
+  requestAnimationFrame(()=>{const el=document.querySelector(`.picker-list [data-id="${CSS.escape(ids[ids.length-1])}"]`)?.closest('.pick-row');if(!el)return;
+    const box=el.closest('.picker-list'),r=el.getBoundingClientRect();
+    if(box&&box.scrollHeight>box.clientHeight+1&&/auto|scroll/.test(getComputedStyle(box).overflowY)){const b=box.getBoundingClientRect();box.scrollBy({top:r.top-b.top-(b.height-r.height)/2,behavior:'smooth'});}
+    else window.scrollBy({top:r.top-(innerHeight-r.height)/2,behavior:'smooth'});});
+  setTimeout(()=>{if(S.flash&&Date.now()>=S.flash.until){S.flash=null;document.querySelectorAll('.pick-row.just-added').forEach(e=>e.classList.remove('just-added'));}},2700);
+}
 function vDayIdeaRows(s){
   const date=tripDates(S.trip)[S.day],list=plannerIdeas(s);
-  const on=i=>S.items.some(p=>p.type==='place'&&p.date===date&&(p.data||{}).fromIdea===i.id), busy=i=>PLAN_TOGGLES.has(S.trip.id+':'+date+':'+i.id)?'disabled':'';
+  const cnt=i=>S.items.filter(p=>p.type==='place'&&p.date===date&&(p.data||{}).fromIdea===i.id).length,on=i=>cnt(i)>0, busy=i=>PLAN_TOGGLES.has(S.trip.id+':'+date+':'+i.id)?'disabled':'';
   const inDay=list.filter(on),rest=list.filter(i=>!on(i));
-  const row=(i,act)=>`<div class="pick-row ${kindTone(i)}"><button class="pick-name" data-act="item" data-id="${esc(i.id)}"><span class="pick-ic" aria-hidden="true">${ic(itemIcon(i),18)}</span><span class="grow">${esc(briefName(i.title))}</span></button>${act}</div>`;
-  return `${inDay.length?`<div class="pick-day">${inDay.map(i=>row(i,`<button class="pick-x" data-act="planner-toggle" data-id="${esc(i.id)}" aria-label="เอาออกจากวันนี้" ${busy(i)}>${ic('close',15)}</button>`)).join('')}</div>`:''}
+  const row=(i,act)=>`<div class="pick-row ${kindTone(i)}${justAdded(i.id)?' just-added':''}"><button class="pick-name" data-act="item" data-id="${esc(i.id)}"><span class="pick-ic" aria-hidden="true">${ic(itemIcon(i),18)}</span><span class="grow">${esc(briefName(i.title))}</span></button>${act}</div>`;
+  return `${inDay.length?`<div class="pick-day">${inDay.map(i=>{const n=cnt(i);return row(i,`${n>1?`<span class="pick-n" aria-label="ลงวันนี้ ${n} ครั้ง">×${n}</span>`:''}<button class="pick-again" data-act="planner-again" data-id="${esc(i.id)}" aria-label="ลงวันนี้อีกครั้ง" ${busy(i)}>${ic('plus',15)}</button><button class="pick-x" data-act="planner-toggle" data-id="${esc(i.id)}" aria-label="${n>1?'เอาออก 1 ครั้ง':'เอาออกจากวันนี้'}" ${busy(i)}>${ic('close',15)}</button>`);}).join('')}</div>`:''}
     <div class="pick-rest">${rest.map(i=>row(i,`<button class="pick-plus" data-act="planner-toggle" data-id="${esc(i.id)}" aria-label="ลงวันนี้" ${busy(i)}>${ic('plus',16)}</button>`)).join('')}</div>${list.length?'':'<p class="muted small">ไม่มีสถานที่</p>'}`;
 }
 function vDayIdeas(s){
   return `<section class="day-picker compact-picker planner-picker" aria-label="เลือกสถานที่ของวันนี้"><div class="picker-toolbar"><div class="chips picker-filters" aria-label="หมวดสถานที่">${['',...IDEA_KINDS].map(k=>`<button data-act="planner-filter" data-k="${esc(k)}" aria-pressed="${(s.filter||'')===k}">${esc(k||'ทั้งหมด')}</button>`).join('')}</div><button class="picker-search picker-add" data-act="idea-add-manual" aria-label="เพิ่มสถานที่">${ic('plus',20)}</button></div><div class="picker-list">${vDayIdeaRows(s)}</div></section>`;
 }
 const PLAN_TOGGLES=new Set();
-async function togglePlannerIdea(id){
+/* + puts the place on the day again (a station you start and end at, say); × takes off the latest copy */
+async function togglePlannerIdea(id, add){
   const t=S.trip,date=tripDates(t)[S.day],idea=S.items.find(i=>i.id===id&&i.type==='idea');
   if(!t||!date||!idea||S.directSaving)return;
   const key=t.id+':'+date+':'+id;if(PLAN_TOGGLES.has(key))return;
   const current=S.items.filter(p=>p.type==='place'&&p.date===date&&(p.data||{}).fromIdea===id);
   PLAN_TOGGLES.add(key);
   try{
-    if(current.length){for(const it of current)await store.deleteItem(t.id,it.id);}
+    if(current.length&&!add){const last=current.slice().sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')))[0];await store.deleteItem(t.id,last.id);}
     else{const d=idea.data||{};await store.addItem(t.id,{type:'place',date,time:'',title:idea.title,sub:idea.sub||'',data:{address:d.address||'',lat:d.lat,lon:d.lon,geoFrom:d.geoFrom||'',placeId:d.placeId||'',mapsUrl:d.mapsUrl||'',kind:d.kind||'',fromIdea:id},createdBy:S.me,createdAt:Date.now(),source:'idea'});}
   }catch(e){fail(e);}finally{PLAN_TOGGLES.delete(key);render();}
 }
@@ -3055,7 +3134,7 @@ function vIdeaRecommend(s, inline){
   const C=SUGGEST_CATS[s.cat]||SUGGEST_CATS.sight;
   const head=inline?'':`<div class="hd"><h2>${s.step==='results'?`${esc(C.label)} ที่น่าไป`:'หาไอเดีย'}</h2><button type="button" class="round" data-act="close-sheet" aria-label="ปิด">${ic('close')}</button></div>`;
   if(s.step==='results'){
-    const rows=s.places.map(p=>{const id=p._id,chosen=s.selected.has(id),exists=inTrip(p.title);return `<button type="button" class="picker-choice idea-suggest-row" data-act="idea-suggest-toggle" data-id="${esc(id)}" aria-pressed="${chosen}" ${exists?'disabled':''}><span class="thumb-sm ${IDEA_TONE[p.kind]||'k-sight'}" aria-hidden="true">${ic(IDEA_ICON[p.kind]||'pin',16)}</span><span class="grow"><b>${esc(p.title)}</b><span class="muted small">${esc(exists?'อยู่ในทริปแล้ว':[p.area,p.reason].filter(Boolean).join(' · '))}</span></span><span aria-hidden="true">${exists||chosen?'✓':'+'}</span></button>`;}).join('');
+    const rows=s.places.map(p=>{const id=p._id,chosen=s.selected.has(id),exists=inTrip(p.title);return `<button type="button" class="picker-choice idea-suggest-row" data-act="idea-suggest-toggle" data-id="${esc(id)}" aria-pressed="${chosen}" ${exists?'disabled':''}><span class="thumb-sm ${IDEA_TONE[p.kind]||'k-sight'}" aria-hidden="true">${ic(IDEA_ICON[p.kind]||'pin',16)}</span><span class="grow"><b>${esc(p.title)}</b><span class="muted small">${esc(exists?'อยู่ในทริปแล้ว':[validD(p.date)?'วันที่ '+parseD(p.date).getDate():'',p.area,p.reason].filter(Boolean).join(' · '))}</span></span><span aria-hidden="true">${exists||chosen?'✓':'+'}</span></button>`;}).join('');
     return box("เลือกไอเดีย", "", `
       <div class="stack idea-compose-body idea-suggest-results">
       ${rows}
@@ -3094,10 +3173,10 @@ async function runIdeaRecommend(more){
     if(s===S.aiRec)s.date=s.scope||tripDates(t)[S.day]||'';
     const res=await planCall(s,'recommendIdeas',{tripId:t.id,city:s.city,prefs:{category:s.cat,interests:s.likes[s.cat]||[],note:s_(s.note).slice(0,1000),exclude,...(s===S.aiRec&&s.date?{date:s.date}:{})}},()=>recS()===s&&S.trip?.id===t.id);
     if(recS()!==s||S.trip?.id!==t.id)return;
-    const fresh=(res.places||[]).filter(p=>!inTrip(p.title)&&!s.places.some(q=>sameTitle(q.title,p.title))).slice(0,s===S.aiRec?(s.date==='all'?5:3):10);
+    const fresh=(res.places||[]).filter(p=>!inTrip(p.title)&&!s.places.some(q=>sameTitle(q.title,p.title))).slice(0,s===S.aiRec?(s.date==='all'?31:3):10);
     const base=s.places.length;s.places=s.places.concat(fresh.map((p,i)=>({...p,_id:'p'+(base+i)})));s.step='results';
     if(more&&!fresh.length)s.err='ไม่มีที่ใหม่เพิ่มแล้ว ลองปรับคำขอดูครับ';
-  }catch(e){if(recS()!==s)return;if(!more)s.step='form';s.err=e?.code==='need_destination'?'ใส่เมืองก่อนครับ':e?.code==='cancelled'?'':aiErr(e);}
+  }catch(e){if(recS()!==s)return;if(!more)s.step='form';s.err=e?.code==='no_days'?'ทริปนี้มีแต่วันบินไปและวันบินกลับ ลองกดแนะนำทีละวันแทนครับ':e?.code==='need_destination'?'ใส่เมืองก่อนครับ':e?.code==='cancelled'?'':aiErr(e);}
   finally{if(recS()===s){s.busy=false;s.more=false;more?keepScroll(".idea-suggest-results",render):render();}}
 }
 async function saveIdeaRecommendations(){
@@ -3105,11 +3184,12 @@ async function saveIdeaRecommendations(){
   const chosen=s.places.filter(p=>s.selected.has(p._id)&&!inTrip(p.title));
   if(!chosen.length)return;s.busy=true;render();
   try{
+    const added=[];
     for(const p of chosen){if(S.trip?.id!==t.id||recS()!==s)throw {code:'cancelled'};
       // no Google Places here: the name and area the AI gave, and a Google Maps search link for that name
-      await store.addItem(t.id,{type:'idea',date:'',time:'',title:p.title,sub:s_(p.area).slice(0,120),
-        data:{kind:IDEA_TONE[p.kind]?p.kind:'ที่เที่ยว',gchecked:0,address:p.area||'',recommendedFor:s.city,mapsUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.title,p.area,s.city].filter(Boolean).join(', '))},createdBy:S.me,createdAt:Date.now(),source:'ai'});}
-    if(recS()===s){if(S.sheet===s)S.sheet=null;else{s.step='form';s.places=[];s.selected=new Set();}S.catTab='planning';toast(`เพิ่ม ${chosen.length} แห่งแล้ว ตรวจชื่อสถานที่ใน Google Maps ก่อนเดินทางนะครับ`);}
+      added.push(await store.addItem(t.id,{type:'idea',date:'',time:'',title:p.title,sub:s_(p.area).slice(0,120),
+        data:{kind:IDEA_TONE[p.kind]?p.kind:'ที่เที่ยว',gchecked:0,address:p.area||'',recommendedFor:s.city,mapsUrl:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([p.title,p.area,s.city].filter(Boolean).join(', '))},createdBy:S.me,createdAt:Date.now(),source:'ai'}));}
+    if(recS()===s){if(S.sheet===s)S.sheet=null;else{s.step='form';s.places=[];s.selected=new Set();}S.catTab='planning';revealAdded(added);toast(`เพิ่ม ${chosen.length} แห่งแล้ว ตรวจชื่อสถานที่ใน Google Maps ก่อนเดินทางนะครับ`);}
   }catch(e){if(e?.code!=='cancelled')fail(e);}finally{if(recS()===s){s.busy=false;render();}}
 }
 window.addEventListener('resize',fitPlannerPanel);
@@ -3275,24 +3355,28 @@ function vExport(s){
     : `<div class="grid2"><button class="pill-btn ex-go" data-act="export-run" data-k="img">${ic("image",18)}รูปภาพ</button><button class="pill-btn ex-go" data-act="export-run" data-k="pdf">${ic("file",18)}PDF</button></div>`;
   return `<div class="scrim" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="ส่งออกแผนเที่ยว" data-stop="1">
     <div class="hd"><span class="thumb tc t-place">${ic("image")}</span><h2>ส่งออกแผนเที่ยว</h2><button class="round" data-act="close-sheet" aria-label="ปิด">${ic("close")}</button></div>
-    <p class="muted small" style="margin-top:-8px">หน้าแรกสรุปทั้งทริป แล้ววันละ 1 หน้า (${dates.length} วัน) พร้อมรูปสถานที่และ Tips จาก AI</p>
+    <p class="muted small" style="margin-top:-8px">หน้าแรกสรุปทั้งทริป แล้ววันละ 1 หน้า (${dates.length} วัน) พร้อมรูป แผนที่ คำบรรยายสถานที่ และ Tips จาก AI</p>
     ${s.err ? `<div class="err" role="alert">${esc(s.err)}</div>` : ""}
     ${body}
   </div></div>`;
 }
+const spotOf = it => { const data = it.data || {};
+  return it.type === "flight" ? "plane" : it.type === "stay" ? "hotel" : data.kind === "ร้านอาหาร" || data.kind === "คาเฟ่" ? "food" : data.kind === "ช้อปปิ้ง" ? "shop"
+    : /disney|universal|สวนสนุก|theme park|amusement|fuji-q|legoland|sanrio puroland/i.test(it.title || "") ? "park" : "sight"; };
 /* what one day looks like on paper: same rows as the plan, with map positions where we have them */
-function exportEntries(d){
+function exportEntries(d, descs){
+  descs = descs || {};
   return dayEntries(d).map(e => {
     const it = e.it, data = it.data || {};
     const pos = data.lat != null && data.lon != null && data.lat !== "" ? {lat:+data.lat, lon:+data.lon} : null;
-    if(e.night) return {type:"stay", night:true, title:e.title, icon:"moon", tone:"t-stay", spot:"night"};
+    if(e.night) return {type:"stay", night:true, title:briefName(e.title), icon:"moon", tone:"t-stay", spot:"night"};
     if(it.type === "move"){
       // what the ride looks like on the page, and the word for it
       const how = [data.mode, it.sub, it.title].map(s_).join(" ");
       const ride = /รถไฟ|ชินคันเซ็น|train|rail|metro|subway|monorail/i.test(how) ? "train" : /รถบัส|รถเมล์|รถประจำทาง|bus|coach/i.test(how) ? "bus"
         : /เดิน|walk/i.test(how) ? "walk" : /เรือ|ferry|boat/i.test(how) ? "boat" : /เครื่องบิน|flight|plane/i.test(how) ? "plane" : /ขนส่งสาธารณะ|transit/i.test(how) ? "train" : "car";
       const mode = {train:"รถไฟ", bus:"รถบัส", walk:"เดิน", boat:"เรือ", plane:"เครื่องบิน", car:"รถ"}[ride];
-      return {type:"move", time:e.time, title:"ไป " + (s_(data.to) || it.title), note:it.sub || "", minutes:+data.durationMinutes || 0, icon:itemIcon(it), ride, mode};
+      return {type:"move", time:e.time, title:"ไป " + briefName(s_(data.to) || it.title), note:it.sub || "", minutes:+data.durationMinutes || 0, icon:itemIcon(it), ride, mode};
     }
     if(it.type === "flight"){
       // pin the airport: where you land on the arrival row, otherwise whichever end of the flight is nearer the rest of the day
@@ -3301,13 +3385,12 @@ function exportEntries(d){
       return {type:"flight", time:e.time, title:e.title, note:[e.sub, e.note].filter(Boolean).join(" · "), icon:"flight", tone:"t-flight", spot:"plane", qs:ends};
     }
     const q = it.type === "stay" ? (s_(data.address) || it.title) : [it.title, s_(data.address) || s_(S.trip.destination)].filter(Boolean).join(", ");
-    const spot = it.type === "stay" ? "hotel" : data.kind === "ร้านอาหาร" || data.kind === "คาเฟ่" ? "food" : data.kind === "ช้อปปิ้ง" ? "shop"
-      : /disney|universal|สวนสนุก|theme park|amusement|fuji-q|legoland|sanrio puroland/i.test(it.title || "") ? "park" : "sight";
-    return {type:it.type, time:e.time, title:e.title, note:it.type === "stay" ? (e.sub || "") : (it.sub || ""), kind:it.type === "place" ? s_(data.kind) : "", spot, icon:itemIcon(it), tone:toneOf(it), ...(pos || {}), q:pos ? "" : q};
+    const spot = spotOf(it);
+    const desc = it.type === "place" ? descs[it.id] || "" : "";
+    return {type:it.type, time:e.time, title:briefName(e.title), note:it.type === "stay" ? (e.sub || "") : desc ? "" : (it.sub || ""), desc, kind:it.type === "place" ? s_(data.kind) : "", spot, icon:itemIcon(it), tone:toneOf(it), ...(pos || {}), q:pos ? "" : q};
   });
 }
 /* ---------- the trip book: overview + one page per day ---------- */
-const exMin = m => { m = Math.round(m); if(!m) return ""; const h = Math.floor(m / 60), r = m % 60; return h ? `${h} ชม.${r ? ` ${r} นาที` : ""}` : `${r} นาที`; };
 function bookDay(d, i, dates){
   const ents = dayEntries(d);
   const places = ents.filter(e => !e.night && !e.start && e.it.type === "place");
@@ -3317,11 +3400,8 @@ function bookDay(d, i, dates){
     : flights.length ? (i === 0 ? "ออกเดินทาง" : i === dates.length - 1 ? "เดินทางกลับ" : flights[0].title) : night ? "พักผ่อน" : "วันว่าง";
   const stops = ents.filter(e => !e.night && !e.start && e.it.type !== "move").map(e => ({t:e.time || "", name:briefName(e.title)}));
   const stayIt = night && night.it.type === "stay" ? night.it : null;
-  const stay = night ? {name: stayIt ? (stayIt.title || "ที่พัก") : night.title, sub: stayIt && stayIt.date === d && stayIt.time ? `เช็กอิน ${stayIt.time}` : ""} : null;
-  const byMode = {};
-  ents.filter(e => e.it.type === "move").forEach(e => { const m = s_((e.it.data || {}).mode) || "เดินทาง", n = +(e.it.data || {}).durationMinutes || 0; byMode[m] = (byMode[m] || 0) + n; });
-  const travel = Object.entries(byMode).filter(([, n]) => n).map(([m, n]) => `${m} ~${exMin(n)}`);
-  return {date:d, dayNo:i + 1, title, stops, stay, travel, places};
+  const stay = night ? {name: briefName(stayIt ? (stayIt.title || "ที่พัก") : night.title), sub: stayIt && stayIt.date === d && stayIt.time ? `เช็กอิน ${stayIt.time}` : ""} : null;
+  return {date:d, dayNo:i + 1, title, stops, stay, places};
 }
 async function placePhoto(it){
   const d = it.data || {}, key = d.placeId || (it.title + "|" + (d.address || ""));
@@ -3370,6 +3450,65 @@ async function bookTips(t, days){
   }
   return out;
 }
+/* a few lines about each place, like a tour programme (AI); kept per place until its name or note changes */
+async function bookDescs(t, dates){
+  let all = {}; try { all = JSON.parse(localStorage.getItem("junbi-descs") || "{}"); } catch(_){}
+  const mine = all[t.id] || {}, out = {}, need = [];
+  for(const it of S.items){
+    if(it.type !== "place" || !dates.includes(it.date)) continue;
+    const d = it.data || {}, sig = ["v2", LANG, it.title, it.sub, d.kind, it.time].map(s_).join("|");
+    if(mine[it.id] && mine[it.id].sig === sig) out[it.id] = mine[it.id].text;
+    else need.push({id:it.id, name:briefName(it.title || ""), kind:s_(d.kind), time:it.time || "", note:s_(it.sub), sig});
+  }
+  if(need.length && CONNECTED){
+    const parts = []; for(let i = 0; i < need.length; i += 15) parts.push(need.slice(i, i + 15));
+    await pool(parts, 3, async part => {
+      try{
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 60000);
+        const r = await api("placeDescs", {trip:{name:t.name, destination:t.destination || ""}, lang:LANG, places:part.map(({sig, ...p}) => p)}, ctl.signal).finally(() => clearTimeout(timer));
+        part.forEach(p => { const tx = r && r.descs && r.descs[p.id]; if(tx){ out[p.id] = tx; mine[p.id] = {sig:p.sig, text:tx}; } });
+      } catch(_){}
+    });
+    for(const id of Object.keys(mine)) if(!S.items.some(i => i.id === id)) delete mine[id];
+    all[t.id] = mine; try { localStorage.setItem("junbi-descs", JSON.stringify(all)); } catch(_){}
+  }
+  return out;
+}
+/* each day on a map for its page (same map and route lines as map mode); a day with no known spots gets none */
+async function bookMaps(t, dates){
+  const out = {};
+  try{
+    // places with no pin yet: ask once for all days
+    const need = [...new Set(dates.flatMap(d => dayMapData(d).stops.filter(x => !x.ll && !x.air).map(x => x.id)))];
+    if(need.length && CONNECTED){ try { const r = await api("placeCoords", {tripId:t.id, ids:need.slice(0, 60)});
+      for(const [id, ll] of Object.entries(r.coords || {})){ const it = S.items.find(i => i.id === id); if(it && it.type !== "flight" && !llOf(it.data)) it.data = {...(it.data || {}), lat:ll.lat, lon:ll.lon}; } } catch(_){} }
+    const plan = dates.map(d => { const {stops, lines} = dayMapData(d), seen = new Set();
+      const pins = stops.filter(x => x.ll && !seen.has(x.id) && seen.add(x.id)).map(x => { const it = S.items.find(i => i.id === x.id) || {};
+        return {ll:x.ll, n:x.n || 0, spot:x.air ? "plane" : spotOf(it), name:briefName(x.name.replace(/^(เริ่มจาก|กลับ|ถึง|ออกจาก) /, ""))}; });
+      return {d, pins, lines}; }).filter(p => p.pins.length);
+    if(!plan.length) return out;
+    const [gl, style] = await Promise.all([dayMapLib(), dayMapStyle()]);
+    const W = 236, H = 210, box = document.createElement("div");   // drawn at 2x: 472 x 420 on the page
+    box.style.cssText = `position:fixed;left:-10000px;top:0;width:${W}px;height:${H}px`; document.body.appendChild(box);
+    const map = new gl.Map({container:box, style, interactive:false, attributionControl:false, preserveDrawingBuffer:true, pixelRatio:2, fadeDuration:0, center:plan[0].pins[0].ll, zoom:12});
+    try{
+      await Promise.race([new Promise(r => map.once("load", r)), new Promise((_, no) => setTimeout(() => no(new Error("map_load")), 15000))]);
+      map.addSource("legs", {type:"geojson", data:{type:"FeatureCollection", features:[]}});
+      const R = {"line-cap":"round", "line-join":"round"};
+      map.addLayer({id:"leg-ride-edge", type:"line", source:"legs", layout:R, paint:{"line-color":"#4F6488", "line-width":7}});
+      map.addLayer({id:"leg-ride", type:"line", source:"legs", layout:R, paint:{"line-color":"#7F95B8", "line-width":4.5}});
+      for(const p of plan){
+        map.getSource("legs").setData({type:"FeatureCollection", features:p.lines});
+        const pts = [...p.pins.map(x => x.ll), ...p.lines.flatMap(f => f.geometry.coordinates)], b = pts.reduce((b, q) => b.extend(q), new gl.LngLatBounds(pts[0], pts[0]));
+        map.fitBounds(b, {padding:{top:30, bottom:26, left:34, right:34}, maxZoom:15, duration:0});
+        await new Promise(r => { const tm = setTimeout(r, 8000); map.once("idle", () => { clearTimeout(tm); r(); }); map.triggerRepaint(); });
+        const pins = p.pins.map(x => { const q = map.project(x.ll); return {...x, x:q.x * 2, y:q.y * 2}; });
+        out[p.d] = await PlanExport.mapPicture(map.getCanvas(), pins, IC);
+      }
+    } finally { map.remove(); box.remove(); }
+  } catch(_){}
+  return out;
+}
 async function pool(items, n, fn){ const out = new Array(items.length); let k = 0; await Promise.all(Array.from({length:Math.min(n, items.length)}, async () => { while(k < items.length){ const i = k++; out[i] = await fn(items[i], i); } })); return out; }
 async function exportRun(kind){
   const s = S.sheet; if(!s || s.kind !== "export" || s.busy) return;
@@ -3379,9 +3518,9 @@ async function exportRun(kind){
     await exportLibs(kind === "pdf");
     const days = dates.map((d, i) => bookDay(d, i, dates));
     // photos and AI tips at the same time
-    s.busy = "กำลังหารูปสถานที่ และให้ AI เขียน Tips…"; render();
+    s.busy = "กำลังหารูป วาดแผนที่ และให้ AI เขียนคำบรรยาย…"; render();
     const jobs = []; days.forEach(b => b.places.slice(0, 3).forEach(e => jobs.push({b, e})));
-    const [shots, tips] = await Promise.all([pool(jobs, 6, j => placePhoto(j.e.it)), bookTips(t, days)]);
+    const [shots, tips, descs, maps] = await Promise.all([pool(jobs, 6, j => placePhoto(j.e.it)), bookTips(t, days), bookDescs(t, dates), bookMaps(t, dates)]);
     days.forEach(b => b.photos = []);
     jobs.forEach((j, i) => { if(shots[i]) j.b.photos.push({img:shots[i].img, by:shots[i].by, name:briefName(j.e.title)}); });
     if(S.sheet !== s) return;
@@ -3400,7 +3539,7 @@ async function exportRun(kind){
     for(const b of days){
       if(S.sheet !== s) return;
       s.busy = `กำลังวาดหน้า ${b.dayNo} จาก ${days.length}…`; render();
-      const d = {tripName:t.name, dayNo:b.dayNo, dayCount:days.length, dateLong:dLong(b.date) + " " + parseD(b.date).getFullYear(), title:b.title, entries:exportEntries(b.date), photos:b.photos, tips:tips[b.date] || [], stay:b.stay, travel:b.travel};
+      const d = {tripName:t.name, dayNo:b.dayNo, dayCount:days.length, dateLong:dLong(b.date) + " " + parseD(b.date).getFullYear(), title:b.title, entries:exportEntries(b.date, descs), map:maps[b.date] || null, photos:b.photos, tips:tips[b.date] || [], stay:b.stay};
       let c = await PlanExport.renderBookDay(d, {icons:IC}), bl;
       try { bl = await toBlob(c); } catch(_){ c = await PlanExport.renderBookDay({...d, photos:[]}, {icons:IC}); bl = await toBlob(c); }   // a photo that can't be drawn into a file: the page without photos
       pages.push(bl);
@@ -3491,7 +3630,6 @@ function vSheet(){
   if(s.kind === "copy-in")return vCopyIn(s);
   if(s.kind === "idea-recommend")return vIdeaRecommend(s);
   if(s.kind === "day-ideas") return "";
-  if(s.kind === "trip-menu") return vTripMenu(s);
   if(s.kind === "trip-more") return vTripMore(s);
   if(s.kind === "trip-edit") return vTripEdit(s);
   if(s.kind === "share-in") return vShareIn(s);
@@ -3524,8 +3662,6 @@ function vSheet(){
         : `<button class="btn ghost item-edit-visible" data-act="item-edit">${ic("edit",17)}แก้ไขรายละเอียด</button>`}
     </div></div>`;
   }
-  const isMove = s.kind === "move";
-  const dates = tripDates(t);
   if(s.kind === "idea") return `<div class="scrim" data-act="close-sheet"><div class="sheet compose-sheet idea-compose-sheet" role="dialog" aria-modal="true" aria-label="เพิ่มที่สนใจ" data-stop="1">
     <div class="hd"><h2>เพิ่มที่สนใจ</h2><button class="round" data-act="close-sheet" aria-label="ปิด">${ic("close")}</button></div>
     <form class="stack idea-compose-body" data-form="sheet">
@@ -3540,23 +3676,7 @@ function vSheet(){
       <button class="btn primary" type="submit">บันทึก</button>
     </form>
   </div></div>`;
-  return `<div class="scrim" data-act="close-sheet"><div class="sheet" role="dialog" aria-modal="true" aria-label="${isMove?"เพิ่มการเดินทาง":"เพิ่มสถานที่"}" data-stop="1">
-    <div class="hd"><span class="thumb tc t-${s.kind}">${ic(s.kind)}</span><h2>${isMove?"เพิ่มการเดินทาง":"เพิ่มสถานที่"}</h2><button class="round" data-act="close-sheet" aria-label="ปิด">${ic("close")}</button></div>
-    <form class="stack" data-form="sheet" style="gap:14px">
-      ${isMove ? `<div class="stack" style="gap:8px"><span style="font-size:14px;font-weight:500">เดินทางด้วย</span><div class="chips">${MOVE_MODES.map(m => `<button type="button" aria-pressed="${s.mode===m}" data-act="mode" data-m="${esc(m)}">${ic(MODE_ICON[m],18)}${esc(m)}</button>`).join("")}</div></div>` : ""}
-      ${isMove ? `<label class="fld">จาก<input id="sh-from" maxlength="80" data-suggest="1" autocomplete="off" placeholder="เช่น สนามบินคันไซ" value="${esc(s.from||"")}" data-bind="sheet:from"></label>
-      <label class="fld">ไป<input id="sh-to" maxlength="80" data-suggest="1" autocomplete="off" placeholder="เช่น โรงแรมที่พัก" value="${esc(s.to||"")}" data-bind="sheet:to"></label>`
-        : `<label class="fld">ชื่อสถานที่<input id="sh-title" required maxlength="80" data-suggest="1" autocomplete="off" placeholder="เช่น วัดพระธาตุดอยสุเทพ" value="${esc(s.title)}" data-bind="sheet:title"></label>`}
-      <div class="grid2">
-        ${dates.length ? `<label class="fld">วัน<select id="sh-date" data-bind="sheet:date">${dates.map((x,i) => `<option value="${x}" ${x===s.date?"selected":""}>วัน ${i+1} · ${dShort(x)}</option>`).join("")}</select></label>`
-          : `<label class="fld">วัน<input id="sh-date" type="date" value="${esc(s.date||"")}" data-bind="sheet:date"></label>`}
-        <label class="fld">เวลา<input id="sh-time" type="time" value="${esc(s.time)}" data-bind="sheet:time"></label>
-      </div>
-      ${!isMove ? `<label class="lock-field"><input type="checkbox" data-bind="sheet:timeLocked" ${s.timeLocked?"checked":""}> 🔒 ล็อกเวลาเข้าตามการจอง</label>` : ""}
-      <label class="fld">โน้ต<input id="sh-note" maxlength="120" placeholder="${isMove?"เช่น ประมาณ 30 นาที":"เช่น เด็กๆ ชอบ, ใช้เวลา 2 ชม."}" value="${esc(s.note)}" data-bind="sheet:note"></label>
-      <button class="btn primary" type="submit">ตกลง</button>
-    </form>
-  </div></div>`;
+  return "";
 }
 
 /* ---------- render ---------- */
@@ -3576,6 +3696,8 @@ function render(){
   if(S.view === "home" && !S.sheet && S.token && !guideSeen()){ try { localStorage.setItem(GUIDE_KEY, "1"); } catch(_){} S.sheet = {kind:"guide", i:0}; }
   /* the phone's time wheel closes if the screen is redrawn under it (sync, clock): wait until it closes */
   if(TOUCH_UI&&document.activeElement?.classList?.contains('time-pick')){render.pending=true;return;}
+  /* a card lifted under the finger: redrawing now would pull it away mid-drag, so wait until it is put down */
+  if(typeof PLACE_DRAG!=='undefined'&&PLACE_DRAG?.active&&!PLACE_DRAG.settling&&Date.now()-PLACE_DRAG.at<15000){clearTimeout(render.dragT);render.dragT=setTimeout(render,250);return;}
   if(S.view==='trip')scheduleTravelPrefetch();
   const views = {login:vLogin, home:vHome, new:vNew, invite:vInvite, trip:vTrip, upload:vUpload, review:vReview, join:vJoin};
   const v = views[S.view];
@@ -4300,11 +4422,16 @@ document.addEventListener("drop", e => {
 /* Hold a place to lift its card; moving before the hold keeps normal scrolling/swiping. */
 let PLACE_DRAG=null,PLACE_SUPPRESS_UNTIL=0;
 function cancelPlacePress(){
-  const d=PLACE_DRAG;if(!d)return;PLACE_DRAG=null;clearTimeout(d.timer);cancelAnimationFrame(d.frame);d.floating?.remove();d.row.classList.remove('place-placeholder');
+  const d=PLACE_DRAG;if(!d)return;PLACE_DRAG=null;placeTouchOff(d.tgt);clearTimeout(d.timer);clearTimeout(d.hint);d.card.classList.remove('pressing');cancelAnimationFrame(d.frame);d.floating?.remove();d.row.classList.remove('place-placeholder');
   if(d.active){PLACE_SUPPRESS_UNTIL=Date.now()+500;render();}
 }
 function activatePlacePress(){
-  const d=PLACE_DRAG;if(!d||d.active||!d.row.isConnected||S.trip?.id!==d.tripId||S.directSaving)return;
+  const d=PLACE_DRAG;if(!d||d.active||S.trip?.id!==d.tripId||S.directSaving)return;
+  if(!d.row.isConnected){   // the list was redrawn under the finger: pick up the same card again
+    const card=[...document.querySelectorAll('[data-place-drag]')].find(c=>c.dataset.placeDrag===d.key),row=card?.closest('.trow'),list=row?.closest('.day-list');
+    if(!list){cancelPlacePress();return;} Object.assign(d,{card,row,list}); }
+  d.card.classList.remove('pressing');
+  d.row.classList.remove('dragging');const sl=d.row.querySelector('.trow-slide');if(sl)sl.style.transform='';SW.active=false;SW.moved=false;
   d.active=true;SW.active=false;S.swipeOpen=null;d.row.classList.remove('open','ask');
   const box=d.row.getBoundingClientRect();d.offsetX=d.x-box.left;d.offsetY=d.y-box.top;
   const floating=document.createElement('div');floating.className='place-floating';floating.setAttribute('aria-hidden','true');floating.inert=true;floating.style.width=box.width+'px';floating.appendChild(d.card.cloneNode(true));document.body.appendChild(floating);d.floating=floating;
@@ -4314,18 +4441,22 @@ function activatePlacePress(){
   d.frame=requestAnimationFrame(placeDragFrame);
 }
 function beginPlacePress(card,x,y,pointer,touch){
+  if(PLACE_DRAG&&Date.now()-PLACE_DRAG.at>(PLACE_DRAG.settling?1500:15000)){const old=PLACE_DRAG;PLACE_DRAG=null;placeTouchOff(old.tgt);clearTimeout(old.timer);clearTimeout(old.hint);cancelAnimationFrame(old.frame);old.floating?.remove();old.row.classList.remove('place-placeholder');old.card.classList.remove('pressing');}
   if(PLACE_DRAG||S.directSaving)return;
   const row=card.closest('.trow'),list=row?.closest('.day-list'),date=tripDates(S.trip)[S.day];
   if(!list||!dayEntries(date).some(e=>!e.night&&dayEntryKey(e)===card.dataset.placeDrag))return;
-  PLACE_DRAG={card,row,list,date,tripId:S.trip.id,x,y,startX:x,startY:y,pointer,touch,active:false};
-  PLACE_DRAG.timer=setTimeout(activatePlacePress,330);
+  PLACE_DRAG={at:Date.now(),scrollY0:scrollY,card,row,list,date,key:card.dataset.placeDrag,tripId:S.trip.id,x,y,startX:x,startY:y,pointer,touch,active:false};
+  PLACE_DRAG.timer=setTimeout(activatePlacePress,300);
+  PLACE_DRAG.hint=setTimeout(()=>{if(PLACE_DRAG?.card===card&&!PLACE_DRAG.active)card.classList.add('pressing');},110);   // the card sinks a little so you know to keep holding
 }
 function placeDragFrame(now=performance.now()){
   const d=PLACE_DRAG;if(!d||!d.active)return;
   if(!d.row.isConnected||S.trip?.id!==d.tripId){cancelPlacePress();return;}
   const elapsed=Math.min(32,Math.max(0,now-(d.lastFrame??now)));d.lastFrame=now;
-  const edge=85,velocity=d.y<edge?-Math.min(1,(edge-d.y)/edge):d.y>innerHeight-edge?Math.min(1,(d.y-innerHeight+edge)/edge):0;
-  if(velocity)window.scrollBy(0,velocity*elapsed*.45);
+  // scroll on while the card is held near the edge of the part of the list you can see: under the sticky trip header, above the tab bar
+  if(d.top==null){const hd=document.querySelector('.trip-top'),tb=document.querySelector('.tabbar');d.top=hd?Math.max(0,hd.getBoundingClientRect().bottom):0;d.bottom=tb?tb.getBoundingClientRect().top:innerHeight;}
+  const edge=90,up=d.top+edge-d.y,down=d.y-(d.bottom-edge),velocity=up>0?-Math.min(1,up/edge):down>0?Math.min(1,down/edge):0;
+  if(velocity)window.scrollBy(0,velocity*Math.abs(velocity)*elapsed*.9);
   const left=Math.max(6,Math.min(innerWidth-d.floating.offsetWidth-6,d.x-d.offsetX));
   d.floating.style.transform=`translate3d(${left}px,${d.y-d.offsetY}px,0) scale(1.025)`;
   const rows=Array.from(d.list.querySelectorAll('[data-place-drag]')).map(c=>c.closest('.trow'));
@@ -4344,14 +4475,14 @@ function placeDragFrame(now=performance.now()){
   d.frame=requestAnimationFrame(placeDragFrame);
 }
 function movePlacePress(x,y){
-  const d=PLACE_DRAG;if(!d||d.settling)return;d.x=x;d.y=y;
-  if(!d.active&&Math.hypot(x-d.startX,y-d.startY)>8){
+  const d=PLACE_DRAG;if(!d||d.settling)return;d.x=x;d.y=y;d.at=Date.now();
+  if(!d.active&&Math.hypot(x-d.startX,y-d.startY)>(d.touch?10:8)){   // a finger wobbles; only a real scroll or swipe gives up the hold
     if(d.touch){cancelPlacePress();return;}clearTimeout(d.timer);activatePlacePress();
   }
 }
 function finishPlacePress(cancelled=false){
   const d=PLACE_DRAG;if(!d||d.settling)return;
-  clearTimeout(d.timer);cancelAnimationFrame(d.frame);PLACE_DRAG=null;
+  placeTouchOff(d.tgt);clearTimeout(d.timer);clearTimeout(d.hint);d.card.classList.remove('pressing');cancelAnimationFrame(d.frame);PLACE_DRAG=null;
   if(!d.active)return;
   PLACE_SUPPRESS_UNTIL=Date.now()+600;
   const complete=()=>{
@@ -4362,7 +4493,7 @@ function finishPlacePress(cancelled=false){
   };
   if(!cancelled&&d.row.isConnected&&!d.reducedMotion&&d.floating?.animate){
     // Keep the drag locked until the lifted card has settled into its slot.
-    PLACE_DRAG=d;d.settling=true;
+    PLACE_DRAG=d;d.settling=true;d.at=Date.now();
     const box=d.row.getBoundingClientRect(),animation=d.floating.animate([{transform:d.floating.style.transform},{transform:`translate3d(${box.left}px,${box.top}px,0) scale(1)`}],{duration:170,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
     animation.onfinish=()=>{if(PLACE_DRAG!==d)return;PLACE_DRAG=null;complete();};
     animation.oncancel=()=>{if(PLACE_DRAG!==d)return;PLACE_DRAG=null;complete();};
@@ -4372,11 +4503,17 @@ document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button
 document.addEventListener('pointermove',e=>{if(!PLACE_DRAG||PLACE_DRAG.touch||e.pointerId!==PLACE_DRAG.pointer)return;movePlacePress(e.clientX,e.clientY);if(PLACE_DRAG?.active)e.preventDefault();},{passive:false});
 document.addEventListener('pointerup',e=>{if(PLACE_DRAG&&!PLACE_DRAG.touch&&e.pointerId===PLACE_DRAG.pointer)finishPlacePress();});
 document.addEventListener('pointercancel',e=>{if(PLACE_DRAG&&!PLACE_DRAG.touch&&e.pointerId===PLACE_DRAG.pointer)finishPlacePress(true);});
-document.addEventListener('touchstart',e=>{if(e.touches.length!==1){cancelPlacePress();return;}const card=e.target.closest('[data-place-drag]'),t=e.touches[0];if(card)beginPlacePress(card,t.clientX,t.clientY,t.identifier,true);},{passive:true});
-document.addEventListener('touchmove',e=>{const d=PLACE_DRAG;if(!d||!d.touch)return;const t=Array.from(e.touches).find(t=>t.identifier===d.pointer);if(!t){cancelPlacePress();return;}movePlacePress(t.clientX,t.clientY);if(PLACE_DRAG?.active&&e.cancelable)e.preventDefault();},{passive:false});
-document.addEventListener('touchend',e=>{if(!PLACE_DRAG?.touch)return;if(PLACE_DRAG.active&&e.cancelable)e.preventDefault();finishPlacePress();},{passive:false});
-document.addEventListener('touchcancel',()=>{if(PLACE_DRAG?.touch)finishPlacePress(true);});
+// touch events always go to the element the finger first landed on, even if the list is redrawn and that element leaves the page,
+// so the hold and drag listen on that element itself (listening on the document would lose the finger after a redraw)
+const placeTM=e=>{const d=PLACE_DRAG;if(!d||!d.touch)return;const t=Array.from(e.touches).find(t=>t.identifier===d.pointer);if(!t){cancelPlacePress();return;}movePlacePress(t.clientX,t.clientY);if(PLACE_DRAG?.active&&e.cancelable)e.preventDefault();};
+const placeTE=e=>{const d=PLACE_DRAG;if(!d?.touch)return;if(Array.from(e.changedTouches||[]).every(t=>t.identifier!==d.pointer))return;if(d.active&&e.cancelable)e.preventDefault();finishPlacePress();};
+const placeTC=()=>{if(PLACE_DRAG?.touch)finishPlacePress(true);};
+function placeTouchOff(t){if(!t)return;t.removeEventListener('touchmove',placeTM);t.removeEventListener('touchend',placeTE);t.removeEventListener('touchcancel',placeTC);}
+document.addEventListener('touchstart',e=>{if(e.touches.length!==1){cancelPlacePress();return;}const card=e.target.closest('[data-place-drag]'),t=e.touches[0];if(!card)return;
+  beginPlacePress(card,t.clientX,t.clientY,t.identifier,true);const d=PLACE_DRAG;if(!d||d.card!==card)return;
+  d.tgt=e.target;d.tgt.addEventListener('touchmove',placeTM,{passive:false});d.tgt.addEventListener('touchend',placeTE,{passive:false});d.tgt.addEventListener('touchcancel',placeTC);},{passive:true});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('[data-place-drag]'))e.preventDefault();});
+window.addEventListener('scroll',()=>{const d=PLACE_DRAG;if(d&&!d.active&&!d.settling&&Math.abs(scrollY-d.scrollY0)>2)cancelPlacePress();},{passive:true});
 document.addEventListener('click',e=>{if(Date.now()<PLACE_SUPPRESS_UNTIL&&e.target.closest('.day-list')){e.preventDefault();e.stopImmediatePropagation();}},true);
 window.addEventListener('blur',cancelPlacePress);
 document.addEventListener('keydown',e=>{
@@ -4479,23 +4616,15 @@ document.addEventListener("submit", async e => {
   }
   if(f === "sheet"){
     const s = S.sheet, t = S.trip; if(!s || !t) return;
-    const isMove = s.kind === "move";
-    if(!isMove && !s.title.trim()){ toast("ใส่ชื่อสถานที่ก่อนนะ"); return; }
+    if(!s.title.trim()){ toast("ใส่ชื่อสถานที่ก่อนนะ"); return; }
     if(s.kind === "idea"){
       try{
-        await store.addItem(t.id, {type:"idea", date:"", time:"", title:s.title.trim(), sub:s.note.trim(),
+        const newId = await store.addItem(t.id, {type:"idea", date:"", time:"", title:s.title.trim(), sub:s.note.trim(),
           data:{kind:s.ideaKind||"ที่เที่ยว", address:s.address||"", originalMapsName:s.originalMapsName||"", lat:s.lat, lon:s.lon, geoFrom:s.geoFrom||"", placeId:s.placeId||"", mapsUrl:s.mapsUrl||""}, createdBy:S.me, createdAt:Date.now(), source:"manual"});
-        S.sheet = null; S.catTab="planning"; render(); toast("จดไว้แล้ว");
+        S.sheet = null; S.catTab="planning"; revealAdded(newId); toast("จดไว้แล้ว");
       } catch(err){ fail(err); }
       return;
     }
-    if(s.timeLocked && !s.time){toast("ระบุเวลาจองก่อนล็อกเวลา");return;}
-    const from = s_(s.from), to = s_(s.to);
-    const title = isMove ? moveTitle(from, to) : s.title.trim();
-    try{
-      await store.addItem(t.id, {type:s.kind, date:s.date, time:s.time, title, sub:s.note.trim(), ...(isMove ? {data:{mode:s.mode, from, to}} : {data:{address:s.address||"", originalMapsName:s.originalMapsName||"", lat:s.lat, lon:s.lon, placeId:s.placeId||"",timeLocked:!!s.timeLocked}}), createdBy:S.me, createdAt:Date.now(), source:"manual"});
-      S.sheet = null; render(); toast("เพิ่มแล้ว");
-    } catch(err){ fail(err); }
   }
 });
 /* a tap elsewhere finishes editing a time (desktop Safari keeps focus in the field after a click) */
@@ -4535,9 +4664,6 @@ document.addEventListener("click", async e => {
     case "trip-edit": { const tr=S.trip; S.sheet={kind:"trip-edit",name:tr.name||"",destination:tr.destination||"",start:tr.planStart||tr.startDate||"",end:tr.planEnd||(tr.startDate&&tr.days?addDays(tr.startDate,tr.days-1):"")}; render(); break; }
     case "upload": S.upload = {kind:"auto", status:"idle"}; go("upload"); break;
 
-    case "manual":
-      S.review = {kind:S.upload.kind, flights:S.upload.kind==="flight" ? [emptyFlight()] : [], stays:S.upload.kind==="stay" ? [emptyStay(t)] : [], passengers:"", bookingRef:"", uncertain:new Set()};
-      go("review"); break;
     case "stop": S.upload && S.upload.ctl && S.upload.ctl.abort(); break;
     case "cancel-review": S.review = null; go(S.upload ? "upload" : "trip"); break;
     case "add-flight": S.review.flights.push(emptyFlight()); render(); break;
@@ -4546,11 +4672,6 @@ document.addEventListener("click", async e => {
     case "rm-file": S.upload.files.splice(Number(el.dataset.i), 1); render(); break;
     case "read-all": readAll(); break;
     case "rm-flight": S.review.flights.splice(Number(el.dataset.i), 1); S.review.uncertain = new Set(); render(); break;
-    case "sheet": {
-      const dates = tripDates(t);
-      S.sheet = {kind:el.dataset.k, title:"", date:dates[S.day] || dates[0], time:"", note:"", mode:el.dataset.k==="move" ? "ขับรถ" : "", from:"", to:"", ideaKind:"ที่เที่ยว"};
-      render(); setTimeout(() => { const i = document.getElementById("sh-title"); i && i.focus(); }, 30); break; }
-    case "mode": S.sheet.mode = el.dataset.m; render(); break;
     case "idea-kind": S.sheet.ideaKind = el.dataset.m; render(); break;
     case "paste-maps": {
       let txt = ""; try { txt = await navigator.clipboard.readText(); } catch(_){}
@@ -4558,6 +4679,7 @@ document.addEventListener("click", async e => {
       if(!m){ toast("ยังไม่ได้คัดลอกลิงก์ Google Maps"); break; }
       fillFromLink(m[0]); break; }
     case "planner-toggle": await togglePlannerIdea(el.dataset.id);break;
+    case "planner-again": await togglePlannerIdea(el.dataset.id,true);break;
     case "ideas-filter": S.ideaFilter=el.dataset.k;render();break;
     case "ideas-search": S.ideaSearchOpen=!S.ideaSearchOpen;if(!S.ideaSearchOpen)S.ideaQuery='';render();if(S.ideaSearchOpen)document.getElementById('ideas-search')?.focus({preventScroll:true});break;
     case "idea-add-manual": {const dates=tripDates(t);S.sheet={kind:'idea',title:'',date:dates[S.day]||dates[0],time:'',note:'',mode:'',from:'',to:'',ideaKind:'ที่เที่ยว'};render();break;}
@@ -4671,7 +4793,6 @@ document.addEventListener("click", async e => {
       const k = findAiKey(txt);
       if(!k){ if(S.sheet){ S.sheet.err = "ยังไม่เจอคีย์ในคลิปบอร์ด คัดลอกคีย์จาก Google AI Studio แล้วกดอีกครั้ง หรือวางในช่องด้านล่าง"; render(); } break; }
       aiTry(k); break; }
-    case "trip-menu": S.sheet = {kind:"trip-menu", id:el.dataset.id, confirm:false}; render(); break;
     case "menu-invite": openTrip(el.dataset.id, "invite"); break;
     case "trip-del-ask": S.delAsk = el.dataset.key; S.swipeOpen = el.dataset.key; render(); break;
     case "leave-ask": S.leaveAsk = S.tripId; render(); break;
@@ -4775,7 +4896,7 @@ async function logout(){
 
 /* ---------- boot ---------- */
 /* phones keep an old copy of the page; reload once when a newer one is online */
-const BUILD = "junbi-mt1118-2";
+const BUILD = "junbi-mt1202-1";
 async function checkUpdate(){
   if(location.protocol !== "https:") return;
   try {
